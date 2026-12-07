@@ -1,0 +1,583 @@
+/* V8.3 — Ocean Fusion Vibrant: visual layer only */
+:root { --background:#0a1427; --surface:#15243b; --card:#1d2e49; --primary:#6474ff; --cyan:#67e8f9; --muted:#bacbe2; --border:#405678; }
+body { background:radial-gradient(ellipse at 6% 0%,#154b5c55,transparent 48%),radial-gradient(ellipse at 95% 15%,#55358c55,transparent 50%),#0a1427; }
+.app .app-header { background:linear-gradient(110deg,#16435a,#22365e 50%,#42336d); border-color:#55739b; }
+.app .hero-card { background:linear-gradient(125deg,#0b7185,#2859c2 60%,#774acb); border-color:#8de4ff88; }
+.app .stat-card { border-color:color-mix(in srgb,var(--stat-accent),#334660 55%); background:linear-gradient(145deg,color-mix(in srgb,var(--stat-accent) 19%,#17243a),#142039); }
+.app .stat-card h3 { color:var(--stat-accent); }
+.app .stat-card:nth-child(5) { --stat-accent:#d8b4fe; }
+.app #smart-alert-strip { background:linear-gradient(110deg,#28345b,#233b56,#35294e); border-color:#62618d; }
+.app .alert-counter.danger { background:#482139; border-color:#b64c70; }
+.app .alert-counter.attention { background:#413519; border-color:#997d2c; }
+.app .alert-counter.molting { background:#242034; border-color:#b1a3cd; }
+body .app .tracking-panel { --panel-accent:#67e8f9; }
+body .app #container-focus { --panel-accent:#8cc9ff; }
+body .app #ai-intelligence { --panel-accent:#d8b4fe; }
+body .app #advanced-inspection { --panel-accent:#8ce4cb; }
+body .app #population-health { --panel-accent:#78e3ad; }
+body .app #system-connectivity { --panel-accent:#93c5fd; }
+body .app #inspection-timeline { --panel-accent:#f9b9a0; }
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline) { background:linear-gradient(145deg,color-mix(in srgb,var(--panel-accent) 13%,#17243b),#111e34); border:1px solid color-mix(in srgb,var(--panel-accent) 40%,#33435f); border-top:3px solid var(--panel-accent); }
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline)>h2 { color:var(--panel-accent); }
+.app .analysis-card { --module-color:#67e8f9; background:linear-gradient(135deg,color-mix(in srgb,var(--module-color) 18%,#17243b),#17243b); border:1px solid color-mix(in srgb,var(--module-color) 42%,#35425b); border-left:3px solid var(--module-color); }
+.app .analysis-card:nth-child(2) { --module-color:#86efac; }
+.app .analysis-card:nth-child(3) { --module-color:#fda4af; }
+.app .analysis-card:nth-child(4) { --module-color:#d8b4fe; }
+.app .analysis-card:nth-child(5) { --module-color:#fdba74; }
+.app .analysis-card:nth-child(6) { --module-color:#93c5fd; }
+.app .analysis-card:nth-child(7) { --module-color:#5eead4; }
+.app .analysis-card:nth-child(8) { --module-color:#fde68a; }
+.app .analysis-card h3 { color:var(--module-color); }
+.app .analysis-card p { color:#f1f5ff; }
+.app .focus-metric { background:linear-gradient(145deg,#223b55,#15253e); border-color:#496486; }
+.app .focus-metric:nth-child(2) { background:linear-gradient(145deg,#3b304e,#17243b); }
+.app .focus-metric:nth-child(3) { background:linear-gradient(145deg,#214449,#17243b); }
+.app .focus-metric:nth-child(4) { background:linear-gradient(145deg,#423849,#17243b); }
+.app .bottom-navigation { background:#172640f5; border-color:#50688c; }
+.app .nav-item[data-page="overview"] { --nav-color:#8ca4ff; }
+.app .nav-item[data-page="health"] { --nav-color:#6ee7b7; }
+.app .nav-item[data-page="container"] { --nav-color:#67e8f9; }
+.app .nav-item[data-page="feeding"] { --nav-color:#fdba74; }
+.app .nav-item[data-page="harvest"] { --nav-color:#d8b4fe; }
+.app .nav-item:not(.active) svg { color:var(--nav-color); stroke:var(--nav-color); }
+.app .nav-item.active { background:linear-gradient(145deg,#344caa,#6346aa); box-shadow:inset 0 -3px var(--nav-color); }
+/* Settings accents are categories, not health states. */
+.global-settings-card { --setting-accent:#67e8f9; }
+.global-settings-card:nth-child(2) { --setting-accent:#d8b4fe; }
+.global-settings-card:nth-child(3) { --setting-accent:#fde68a; }
+.global-settings-card:nth-child(4) { --setting-accent:#93c5fd; }
+.global-settings-card:nth-child(5) { --setting-accent:#86efac; }
+.global-settings-card:nth-child(6) { --setting-accent:#fdba74; }
+#global-settings-dialog .global-settings-card { background:linear-gradient(145deg,color-mix(in srgb,var(--setting-accent) 14%,#17243b),#142038); border-color:color-mix(in srgb,var(--setting-accent) 38%,#34476c); border-top:3px solid var(--setting-accent); }
+#global-settings-dialog .global-settings-card h3 { color:var(--setting-accent); }
+.global-settings-header { background:linear-gradient(110deg,#16435a,#22365e,#42336d); }
+.global-settings-grid { align-items:stretch; }
+/* Preserve status colors and prevent overflow in narrow translated labels. */
+.app .crab-card[data-risk="molting"] { border-color:#fff; }
+.app .crab-risk-label { overflow-wrap:anywhere; }
+.app .nav-item { min-width:0; overflow-wrap:anywhere; }
+
+/* V8.4 — Tropical Pop: bold, saturated surfaces, dark ocean canvas */
+:root { --background:#07152b; --surface:#102747; --card:#173658; --muted:#c7dcf5; }
+body { background:radial-gradient(ellipse at 0 0,#007e9b 0,transparent 42%),radial-gradient(ellipse at 100% 0,#7029bd 0,transparent 45%),#07152b; }
+.app .app-header { background:linear-gradient(105deg,#0759b8,#4825a6 58%,#a3198d); border-color:#a6bcff; }
+.app .hero-card { background:linear-gradient(120deg,#0065ed,#6331ed 62%,#b21c9c); border-color:#a5e8ff; }
+.app .stat-card { color:#102133; border:2px solid white; box-shadow:0 6px 0 #0003; }
+.app .stat-card:nth-child(2) { background:#70f5a1; --stat-ink:#07542c; }
+.app .stat-card:nth-child(3) { background:#ffe34c; --stat-ink:#634400; }
+.app .stat-card:nth-child(4) { background:#ff7892; --stat-ink:#740b2d; }
+.app .stat-card:nth-child(5) { background:#e0b5ff; --stat-ink:#49217f; }
+.app .stat-card h3,.app .stat-card p { color:var(--stat-ink) !important; }
+body .app .tracking-panel { --panel-accent:#00e5ff; --panel-tone:#075077; }
+body .app #container-focus { --panel-accent:#65a8ff; --panel-tone:#203e91; }
+body .app #ai-intelligence { --panel-accent:#e0aaff; --panel-tone:#49217d; }
+body .app #advanced-inspection { --panel-accent:#32f3cc; --panel-tone:#075a54; }
+body .app #population-health { --panel-accent:#78f3a9; --panel-tone:#13533d; }
+body .app #system-connectivity { --panel-accent:#74c8ff; --panel-tone:#174981; }
+body .app #inspection-timeline { --panel-accent:#ffb26b; --panel-tone:#71372a; }
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline) { background:linear-gradient(155deg,var(--panel-tone),#10223e 95%); border:2px solid var(--panel-accent); }
+.app .analysis-card { --tile:#73e8ff; --ink:#083f57; background:var(--tile); border:1px solid #ffffffa0; border-left:5px solid var(--ink); color:var(--ink); box-shadow:0 3px 0 #0003; }
+.app .analysis-card:nth-child(2) { --tile:#95f5aa; --ink:#124b2b; }
+.app .analysis-card:nth-child(3) { --tile:#ff9ebc; --ink:#701c3b; }
+.app .analysis-card:nth-child(4) { --tile:#d9a8ff; --ink:#492176; }
+.app .analysis-card:nth-child(5) { --tile:#ffbc70; --ink:#633108; }
+.app .analysis-card:nth-child(6) { --tile:#9ec5ff; --ink:#1c407d; }
+.app .analysis-card:nth-child(7) { --tile:#65efd6; --ink:#084b47; }
+.app .analysis-card:nth-child(8) { --tile:#ffe46a; --ink:#594100; }
+.app .analysis-card h3,.app .analysis-card p,.app .analysis-card .analysis-value { color:var(--ink); }
+.app .analysis-card .analysis-value.feed { color:#07542c; }
+.app .analysis-card .analysis-value.review { color:#644300; }
+.app .analysis-card .analysis-value.skip { color:#492176; }
+.app #smart-alert-strip { background:linear-gradient(110deg,#133a7f,#64318d); border:2px solid #b4a0ff; }
+.app .alert-counter.danger { background:#ff7892; color:#740b2d; border-color:#fff; }
+.app .alert-counter.attention { background:#ffe34c; color:#634400; border-color:#fff; }
+.app .alert-counter.molting { background:#000; color:#fff; border:2px solid #fff; }
+.app .bottom-navigation { background:#12264c; border-color:#7ea8ff; }
+.app .nav-item.active { background:linear-gradient(145deg,#235eea,#a126cf); }
+.app .focus-metric { background:#173a68; border-color:#73b9ff; }
+.app .focus-metric:nth-child(2) { background:#443070; border-color:#d9a8ff; }
+.app .focus-metric:nth-child(3) { background:#12554e; border-color:#65efd6; }
+.app .focus-metric:nth-child(4) { background:#583a29; border-color:#ffbc70; }
+#global-settings-dialog { background:#102044; border-color:#b8a1ff; }
+#global-settings-dialog .global-settings-card { --setting-tone:#075c76; background:linear-gradient(145deg,var(--setting-tone),#142441); border:2px solid var(--setting-accent); }
+#global-settings-dialog .global-settings-card:nth-child(2) { --setting-tone:#623094; }
+#global-settings-dialog .global-settings-card:nth-child(3) { --setting-tone:#725015; }
+#global-settings-dialog .global-settings-card:nth-child(4) { --setting-tone:#254f9b; }
+#global-settings-dialog .global-settings-card:nth-child(5) { --setting-tone:#176140; }
+#global-settings-dialog .global-settings-card:nth-child(6) { --setting-tone:#8b4029; }
+.global-settings-header { background:linear-gradient(105deg,#0759b8,#4825a6 58%,#a3198d); }
+/* Health indicators retain their original colors and text. */
+/* V8.5 — Tropical Reef: bright daylight dashboard, deep ink, saturated accents. */
+:root {color-scheme:light; --background:#e8faf8;--surface:#fff;--card:#fff;--text:#142b43;--muted:#456078;--border:#b8d7e0;--cyan:#075b83;--primary:#2356df;}
+html {color-scheme:light;}
+body {background:radial-gradient(ellipse at 0 0,#a7f3ed 0,transparent 45%),radial-gradient(ellipse at 100% 0,#ffe1a5 0,transparent 45%),#eef9ff;color:#142b43;}
+.app .app-header {background:linear-gradient(110deg,#075caa,#1844ba 55%,#752bb8);color:white;border:0;box-shadow:0 8px 24px #244bb72b;}
+.app .brand p,.app .brand h1 span {color:#b7ffef;}
+.app .system-status {background:#d2fff0;color:#075747;border-color:#fff;}
+.app .system-status .status-dot {background:#07996a;}
+.app #smart-alert-strip {background:#fff;border:2px solid #a9b9f1;color:#172e53;box-shadow:0 5px 18px #254f8220;}
+.app .alert-strip-title p {color:#456078;}
+.app .hero-card {background:linear-gradient(125deg,#005bce,#5835cc);color:white;}
+.app .stat-card {box-shadow:0 5px 16px #214b7520;border:0;}
+.app .stat-card:nth-child(2){background:#a5f3b5;}
+.app .stat-card:nth-child(3){background:#ffe16b;}
+.app .stat-card:nth-child(4){background:#ffb3c3;}
+.app .stat-card:nth-child(5){background:#f3eaff;--stat-ink:#4b286e;border:2px solid #4b286e;}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content) {background:#fff;color:#142b43;border:1px solid #c3dce5;border-top:5px solid var(--reef,#3975d4);box-shadow:0 6px 20px #204d7320;}
+body .app .tracking-panel {--reef:#008eae;}
+body .app #container-focus {--reef:#285bd5;}
+body .app #ai-intelligence {--reef:#8548cd;}
+body .app #advanced-inspection {--reef:#008c79;}
+body .app #population-health {--reef:#259b60;}
+body .app #system-connectivity {--reef:#2878c8;}
+body .app #inspection-timeline {--reef:#db6a18;}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline)>h2 {color:var(--reef);}
+.app .crab-card {background:#f0f7ff;color:#142b43;border-color:#94b6cf;}
+.app .crab-card[data-risk=attention]{background:#fff4be;border-color:#b57c00;}
+.app .crab-card[data-risk=danger]{background:#ffe3e8;border-color:#d3234c;}
+.app .crab-card[data-risk=normal]{background:#dff8e5;border-color:#18804b;}
+.app .crab-card[data-risk=molting]{background:#ede9fa;border:2px solid #242038;}
+.app .crab-card.active,.app .crab-card.scanning {outline:2px solid #1761e0;outline-offset:1px;}
+.app .crab-visual {background:linear-gradient(145deg,#e1e9db,#bed5ce);border-color:#9db4b0;}
+.app .tracking-info,.app .focus-metric,.app .process-target,.app .process-item,.app .inspection-waiting {background:#eaf5ff;color:#183653;border-color:#b5d6ef;}
+.app .focus-metric:nth-child(2){background:#f1e7ff;border-color:#c7a7ef;}
+.app .focus-metric:nth-child(3){background:#d9f8ef;border-color:#91daca;}
+.app .focus-metric:nth-child(4){background:#ffefd7;border-color:#f1c389;}
+.app .focus-metric :is(strong,span,p,small),.app .tracking-info strong,.app .inspection-header h3,.app .process-target strong,.app .process-main h3 {color:#173b67;}
+.app .inspection-header p,.app .process-main p,.app .process-target small,.app .process-item small,.app .process-progress-label,.app .focus-metric small {color:#456078;}
+.app .process-item.completed {background:#d9f8e5;color:#09643e;}
+.app .process-item.processing {background:#dce7ff;color:#204ab0;}
+.app .inspection-success {background:#d6fae6;border-color:#3da878;}
+.app .inspection-success :is(h3,p,small){color:#105b3a;}
+.app #system-connectivity .report-row {background:#eaf5ff;border-color:#bed7f0;}
+.app #system-connectivity .report-row strong {color:#18548a;}
+.app .report-row {border-color:#cbdce8;}
+.app .analysis-card {border:0;border-left:5px solid var(--ink);box-shadow:0 2px 8px #244a6b19;}
+.app .bottom-navigation {background:#fff;border:1px solid #b2c8e7;box-shadow:0 5px 25px #1c477c33;}
+.app .nav-item {color:#28405f;}
+.app .nav-item:not(.active) svg {color:#2856a6;stroke:#2856a6;}
+.app .nav-item:not(.active):hover {background:#e5efff;color:#173a78;}
+.app .nav-item.active {color:#fff;background:linear-gradient(135deg,#205bdc,#7841ca);}
+.app .feed {color:#06743f;}.app .review {color:#8b5900;}.app .skip {color:#5925a3;}
+#global-settings-dialog {color-scheme:light;background:#f4faff;color:#142b43;border-color:#b9cce8;}
+#global-settings-dialog .global-settings-card {background:#e0faff;color:#142b43;border:1px solid #9ed8e3;border-top:5px solid #008ba6;}
+#global-settings-dialog .global-settings-card:nth-child(2){background:#f1e4ff;border-color:#caa9f1;border-top-color:#8744c5;}
+#global-settings-dialog .global-settings-card:nth-child(3){background:#fff2c6;border-color:#e9cb72;border-top-color:#b27905;}
+#global-settings-dialog .global-settings-card:nth-child(4){background:#e2eeff;border-color:#a9c5f4;border-top-color:#2965d2;}
+#global-settings-dialog .global-settings-card:nth-child(5){background:#dcf9e7;border-color:#a6dfb6;border-top-color:#18824b;}
+#global-settings-dialog .global-settings-card:nth-child(6){background:#ffead8;border-color:#eac0a2;border-top-color:#c15a18;}
+#global-settings-dialog .global-settings-card h3 {color:#183b61;}
+#global-settings-dialog :is(.global-setting-row,.settings-theme-preview,.settings-language-preview,.settings-info) {background:#fff;color:#24425e;border-color:#b8cee2;}
+#global-settings-dialog .global-settings-card :is(label,span,p,strong) {color:#24425e;}
+#global-settings-dialog .global-settings-card :is(select,input[type=text],option) {background:white;color:#193650;border-color:#9db9d4;}
+#global-settings-dialog .global-settings-footer {background:#fff;border-color:#bdd0e4;}
+#global-settings-dialog .global-settings-header {color:white;}
+#global-settings-dialog .global-settings-header p {color:#e1edff;}
+#global-settings-dialog input[type=range] {accent-color:#2758d8;}
+#smart-alert-dialog {color-scheme:dark;--muted:#a3b4d2;--text:#fff;}
+/* V8.6 — Aurora Lagoon: cohesive tonal gradients */
+body{background:radial-gradient(ellipse at 0 0,#bdece3,transparent 55%),radial-gradient(ellipse at 100% 10%,#dedbfa,transparent 50%),#edf6fa;}
+.app .app-header{background:linear-gradient(115deg,#087d88,#386bb6 65%,#7363b7);}
+.app .hero-card{background:linear-gradient(125deg,#087c91,#3977be 60%,#7764c1);}
+.app .stat-card:nth-child(2){background:linear-gradient(135deg,#c5f1dd,#9bdfc1);}
+.app .stat-card:nth-child(3){background:linear-gradient(135deg,#fff5cf,#f5dda0);}
+.app .stat-card:nth-child(4){background:linear-gradient(135deg,#ffe4e8,#f6bccb);}
+.app .stat-card:nth-child(5){background:linear-gradient(135deg,#f3eeff,#ddd1f5);}
+.app .analysis-card{--tile:#e2f7f8;--tile2:#b6e6eb;--ink:#14556a;background:linear-gradient(145deg,var(--tile),var(--tile2));border-left:4px solid var(--ink);}
+.app .analysis-card:nth-child(2){--tile:#e1f7ed;--tile2:#b9e8d5;--ink:#24634e;}
+.app .analysis-card:nth-child(3){--tile:#fce9ec;--tile2:#f3ceda;--ink:#853f58;}
+.app .analysis-card:nth-child(4){--tile:#f3ecff;--tile2:#dcd1f5;--ink:#59448e;}
+.app .analysis-card:nth-child(5){--tile:#fff0e4;--tile2:#f8d8c1;--ink:#875238;}
+.app .analysis-card:nth-child(6){--tile:#e8f2ff;--tile2:#c6d9f7;--ink:#345b92;}
+.app .analysis-card:nth-child(7){--tile:#def8f2;--tile2:#afe4d9;--ink:#17685e;}
+.app .analysis-card:nth-child(8){--tile:#fff6da;--tile2:#f2e1ab;--ink:#745a21;}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){background:linear-gradient(145deg,#ffffff,#f2f9fc);border-top-width:3px;box-shadow:0 6px 22px #315e7620;}
+.app .nav-item.active{background:linear-gradient(135deg,#087c91,#4569b9);}
+.app .bottom-navigation{background:#f8fcff;}
+#global-settings-dialog .global-settings-header{background:linear-gradient(110deg,#087d88,#426db5,#7363b7);}
+#global-settings-dialog .global-settings-card:nth-child(1){background:linear-gradient(145deg,#f0fbfc,#d1eef1);}
+#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(145deg,#f6f1ff,#e5daf9);}
+#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(145deg,#fffaf0,#f7e9bd);}
+#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(145deg,#f1f7ff,#dce8f9);}
+#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(145deg,#f0fbf6,#d4efe2);}
+#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(145deg,#fff5ed,#f5dfd1);}
+#global-settings-dialog .settings-primary-btn,.global-settings-button{background:linear-gradient(125deg,#087d88,#4569b9);}
+
+/* V8.7 — Neon Coral Lagoon: brighter, higher contrast, glowing tonal UI */
+:root{
+  --background:#f4fbff;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --text:#13263f;
+  --muted:#48637e;
+  --border:#b4d2ea;
+  --primary:#2f63ff;
+  --cyan:#10cfe8;
+}
+body{
+  background:
+    radial-gradient(circle at 8% 2%, #8ff5ff 0, transparent 28%),
+    radial-gradient(circle at 92% 6%, #ffb8e8 0, transparent 30%),
+    radial-gradient(circle at 50% 100%, #fff0a8 0, transparent 28%),
+    linear-gradient(160deg,#eefcff 0%,#f7f9ff 45%,#fff8fd 100%);
+  color:var(--text);
+}
+.app .app-header{
+  background:linear-gradient(110deg,#00b9d8 0%,#3772ff 52%,#9c5cff 100%);
+  border:0;
+  box-shadow:0 12px 30px rgba(34,93,219,.28),0 0 0 1px rgba(255,255,255,.35) inset;
+}
+.app .brand h1{letter-spacing:.3px;text-shadow:0 2px 8px rgba(6,38,88,.2);} 
+.app .brand h1 span,.app .brand p{color:#eaffff;}
+.app .system-status{
+  background:linear-gradient(135deg,#f2fffb,#d7fff1);
+  color:#0c6d54;
+  border:1px solid #b8f5d6;
+  box-shadow:0 0 0 1px rgba(255,255,255,.4) inset;
+}
+.app #notification-btn{
+  background:linear-gradient(135deg,#ffffff,#edf4ff);
+  color:#28466f;
+  border:1px solid #c7daf7;
+  box-shadow:0 6px 18px rgba(41,93,165,.16);
+}
+.app #smart-alert-strip{
+  background:linear-gradient(135deg,#ffffff,#f8f4ff 55%,#eefcff);
+  border:2px solid #c7cffc;
+  box-shadow:0 12px 28px rgba(63,94,174,.15);
+}
+.app .hero-card{
+  background:linear-gradient(125deg,#20d7e8 0%,#4d82ff 52%,#a65eff 100%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 14px 34px rgba(63,103,214,.26), inset 0 0 40px rgba(255,255,255,.10);
+}
+.app .hero-card .crab-hero-visual{
+  box-shadow:0 12px 30px rgba(0,0,0,.18),0 0 35px rgba(255,255,255,.28);
+}
+.app .stat-card{
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 8px 22px rgba(34,76,123,.16),0 0 0 1px rgba(255,255,255,.38) inset;
+}
+.app .stat-card:nth-child(2){background:linear-gradient(135deg,#c4ffe7,#7af0b2);} 
+.app .stat-card:nth-child(3){background:linear-gradient(135deg,#fff3b8,#ffd35f);} 
+.app .stat-card:nth-child(4){background:linear-gradient(135deg,#ffd1de,#ff89aa);} 
+.app .stat-card:nth-child(5){background:linear-gradient(135deg,#efe1ff,#cfa8ff);} 
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){
+  background:linear-gradient(160deg,#ffffff 0%,#f7fbff 100%);
+  border:1px solid #c8dbee;
+  border-top-width:5px;
+  box-shadow:0 10px 28px rgba(47,93,145,.13),0 0 0 1px rgba(255,255,255,.45) inset;
+}
+body .app .tracking-panel{--reef:#05bfdc;}
+body .app #container-focus{--reef:#4f82ff;}
+body .app #ai-intelligence{--reef:#a35eff;}
+body .app #advanced-inspection{--reef:#14d0ad;}
+body .app #population-health{--reef:#31c96d;}
+body .app #system-connectivity{--reef:#38a5ff;}
+body .app #inspection-timeline{--reef:#ff8d4f;}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline)>h2{color:var(--reef);text-shadow:0 0 12px color-mix(in srgb,var(--reef) 28%, white);} 
+.app .crab-card{
+  background:linear-gradient(150deg,#f8fdff,#edf7ff);
+  border:1px solid #b8d3ec;
+  box-shadow:0 4px 14px rgba(43,88,136,.10);
+}
+.app .crab-card[data-risk=normal]{background:linear-gradient(145deg,#e9fff1,#d7f9e3);border-color:#6bd699;}
+.app .crab-card[data-risk=attention]{background:linear-gradient(145deg,#fff8cf,#ffe27c);border-color:#f2bf33;}
+.app .crab-card[data-risk=danger]{background:linear-gradient(145deg,#ffe2ea,#ffabc0);border-color:#ff5f86;}
+.app .crab-card[data-risk=molting]{background:linear-gradient(145deg,#f3edff,#d6c5ff);border:2px solid #423460;}
+.app .crab-card.active,.app .crab-card.scanning{outline:3px solid #2f63ff;box-shadow:0 0 0 5px rgba(47,99,255,.16),0 8px 20px rgba(47,99,255,.22);} 
+.app .crab-status-dot{box-shadow:0 0 14px currentColor;}
+.app .tracking-info,.app .focus-metric,.app .process-target,.app .process-item,.app .inspection-waiting{
+  background:linear-gradient(145deg,#f4fbff,#ebf5ff);
+  border:1px solid #bfd8ef;
+  box-shadow:0 3px 10px rgba(28,72,114,.08);
+}
+.app .focus-metric:nth-child(2){background:linear-gradient(145deg,#f6efff,#eadbff);border-color:#d4b7ff;}
+.app .focus-metric:nth-child(3){background:linear-gradient(145deg,#e7fff7,#d4faec);border-color:#9de7cd;}
+.app .focus-metric:nth-child(4){background:linear-gradient(145deg,#fff3e4,#ffe2bd);border-color:#ffc37b;}
+.app .analysis-card{
+  --tile:#d9fbff;--tile2:#aaf1ff;--ink:#0c5570;
+  background:linear-gradient(145deg,var(--tile),var(--tile2));
+  border:1px solid rgba(255,255,255,.88);
+  border-left:6px solid var(--ink);
+  box-shadow:0 10px 22px rgba(28,78,115,.12), 0 0 0 1px rgba(255,255,255,.4) inset;
+}
+.app .analysis-card:nth-child(2){--tile:#ddffe8;--tile2:#abf3c5;--ink:#176643;}
+.app .analysis-card:nth-child(3){--tile:#ffe0ea;--tile2:#ffafc6;--ink:#8c2f54;}
+.app .analysis-card:nth-child(4){--tile:#f2e5ff;--tile2:#d8b7ff;--ink:#5f3690;}
+.app .analysis-card:nth-child(5){--tile:#fff0dd;--tile2:#ffc994;--ink:#975126;}
+.app .analysis-card:nth-child(6){--tile:#e3efff;--tile2:#b6d2ff;--ink:#295791;}
+.app .analysis-card:nth-child(7){--tile:#ddfff8;--tile2:#9ef2e0;--ink:#116c60;}
+.app .analysis-card:nth-child(8){--tile:#fff7d8;--tile2:#ffe58e;--ink:#7b5a16;}
+.app .analysis-card h3,.app .analysis-card p,.app .analysis-card .analysis-value{color:var(--ink);} 
+.app .analysis-card h3{text-shadow:0 0 10px rgba(255,255,255,.28);} 
+.app .bottom-navigation{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border:1px solid #c8d8f0;
+  box-shadow:0 10px 25px rgba(36,79,128,.16);
+}
+.app .nav-item{color:#28405f;}
+.app .nav-item:not(.active) svg{color:#3b66cf;stroke:#3b66cf;}
+.app .nav-item.active{
+  color:#fff;
+  background:linear-gradient(135deg,#20cfe4,#4068ff 56%,#9b5cff 100%);
+  box-shadow:0 8px 18px rgba(66,99,220,.28), inset 0 -3px rgba(255,255,255,.18);
+}
+.app .nav-item:not(.active):hover{background:linear-gradient(135deg,#eefbff,#f4eeff);}
+#global-settings-dialog{
+  color-scheme:light;
+  background:linear-gradient(160deg,#f6fdff,#f8f6ff 60%,#fffaf6);
+  border:1px solid #d2d9ff;
+  box-shadow:0 28px 70px rgba(32,59,98,.28);
+}
+#global-settings-dialog .global-settings-header{
+  background:linear-gradient(110deg,#1ccfe4 0%,#3d6fff 55%,#9d5cff 100%);
+}
+#global-settings-dialog .global-settings-card{
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 10px 24px rgba(39,82,132,.12), 0 0 0 1px rgba(255,255,255,.4) inset;
+}
+#global-settings-dialog .global-settings-card:nth-child(1){background:linear-gradient(145deg,#f0feff,#d3f8ff);border-top:5px solid #10cfe8;}
+#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(145deg,#f7f0ff,#ead7ff);border-top:5px solid #9d5cff;}
+#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(145deg,#fff7d9,#ffe79b);border-top:5px solid #f0b112;}
+#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(145deg,#eef4ff,#d6e4ff);border-top:5px solid #4a82ff;}
+#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(145deg,#effff4,#cff7df);border-top:5px solid #24c26b;}
+#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(145deg,#fff3e8,#ffd8bb);border-top:5px solid #ff9256;}
+#global-settings-dialog :is(.global-setting-row,.settings-theme-preview,.settings-language-preview,.settings-info){
+  background:rgba(255,255,255,.78);
+  border-color:#d3def0;
+  box-shadow:0 2px 8px rgba(40,78,119,.06);
+}
+#global-settings-dialog .global-settings-card :is(label,span,p,strong,h3){color:#234361;}
+#global-settings-dialog .global-settings-card :is(select,input[type=text],option){background:#fff;color:#17344d;border-color:#b4cceb;}
+#global-settings-dialog .settings-primary-btn,.global-settings-button{
+  background:linear-gradient(135deg,#18cfe2 0%,#4471ff 58%,#9b5cff 100%);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 8px 20px rgba(70,101,219,.24);
+}
+#global-settings-dialog .settings-secondary-btn{
+  background:linear-gradient(145deg,#ffffff,#eef5ff);
+  color:#2b4563;
+  border-color:#cad8ee;
+}
+#global-settings-dialog input[type=range]{accent-color:#2f63ff;}
+.app .process-item.processing{background:linear-gradient(145deg,#e6f1ff,#cfe0ff);}
+.app .process-item.completed{background:linear-gradient(145deg,#dcffea,#c6f8d8);} 
+.app .inspection-success{background:linear-gradient(145deg,#deffed,#c6f8da);border-color:#59cf90;box-shadow:0 8px 20px rgba(38,173,106,.12);} 
+.app .alert-counter.danger{background:linear-gradient(145deg,#ffd3de,#ff9ab2);color:#7f2343;border-color:#ff5d87;}
+.app .alert-counter.attention{background:linear-gradient(145deg,#fff0b8,#ffd95c);color:#7b5605;border-color:#efb000;}
+.app .alert-counter.molting{background:linear-gradient(145deg,#f1ebff,#cdb8ff);color:#47377a;border-color:#8163d8;}
+.app .feed{color:#08784b;}.app .review{color:#9b6100;}.app .skip{color:#6333aa;}
+
+/* V8.8 — Emerald Social: commercial app inspired, restrained tonal contrast */
+:root{--background:#e9f3ef;--surface:#fff;--card:#fff;--text:#142e35;--muted:#425f63;--primary:#087e67;--cyan:#087e67;--border:#c6ded5;}
+body{background:linear-gradient(155deg,#d4eee3 0%,#e9f3ef 40%,#e8e5f5 100%);color:var(--text);}
+.app .app-header{background:linear-gradient(115deg,#073d36,#086b55 65%,#138961);box-shadow:0 8px 24px #073d3626;border:1px solid #19866b;}
+.app .brand h1 span{color:#b9f879;}.app .brand p{color:#def8e9;}
+.app .hero-card{background:linear-gradient(125deg,#06483e,#087e67 66%,#23945b);box-shadow:0 8px 22px #075e4728;}
+.app .stat-card:nth-child(2){background:linear-gradient(135deg,#d1f6dc,#8bdaa9);}
+.app .stat-card:nth-child(3){background:linear-gradient(135deg,#fff3bd,#f8cf69);}
+.app .stat-card:nth-child(4){background:linear-gradient(135deg,#ffe1e7,#f5a6b8);}
+.app .stat-card:nth-child(5){background:linear-gradient(135deg,#e8dfff,#c6b3ec);}
+.app #smart-alert-strip{background:#f9fffc;border:1px solid #96c6b5;box-shadow:0 4px 15px #164e3d14;}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){background:linear-gradient(150deg,#fff,#f2f8f5);border:1px solid #b7d8cb;border-top:4px solid var(--reef,#087e67);box-shadow:0 5px 18px #103c3020;}
+body .app .tracking-panel{--reef:#087e67;}body .app #container-focus{--reef:#17677a;}body .app #ai-intelligence{--reef:#6342a1;}body .app #advanced-inspection{--reef:#087e67;}body .app #population-health{--reef:#258052;}body .app #system-connectivity{--reef:#17677a;}body .app #inspection-timeline{--reef:#a64d39;}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline)>h2{text-shadow:none;}
+.app .analysis-card{--tile:#d6f6e9;--tile2:#a9e6cf;--ink:#105a47;box-shadow:0 3px 9px #133d3012;border:1px solid #ffffff85;border-left:4px solid var(--ink);}
+.app .analysis-card:nth-child(2){--tile:#e2f5c7;--tile2:#bce69d;--ink:#345c25;}
+.app .analysis-card:nth-child(3){--tile:#fce0e6;--tile2:#f1b8c9;--ink:#852d51;}
+.app .analysis-card:nth-child(4){--tile:#e9ddfb;--tile2:#c9b6ed;--ink:#533583;}
+.app .analysis-card:nth-child(5){--tile:#ffe8ce;--tile2:#f6c991;--ink:#794419;}
+.app .analysis-card:nth-child(6){--tile:#deeffa;--tile2:#b8d8ee;--ink:#245576;}
+.app .analysis-card:nth-child(7){--tile:#c9f2eb;--tile2:#90d8cb;--ink:#145a55;}
+.app .analysis-card:nth-child(8){--tile:#fff0bd;--tile2:#efd58b;--ink:#6d4e0c;}
+.app .analysis-card h3{text-shadow:none;}
+.app .tracking-info,.app .focus-metric,.app .process-target,.app .process-item,.app .inspection-waiting{background:linear-gradient(145deg,#f2faf6,#e1f1e9);border-color:#b6d9ca;}
+.app .crab-card{background:linear-gradient(145deg,#f3faf6,#dcefe7);border-color:#a8cdbd;}
+.app .crab-card.active,.app .crab-card.scanning{outline-color:#087e67;box-shadow:0 0 0 4px #087e6725;}
+.app .bottom-navigation{background:#103e38;border-color:#28766a;box-shadow:0 8px 22px #073d3630;}
+.app .nav-item{color:#d5f3e8;}.app .nav-item:not(.active) svg{color:#b7e7d7;stroke:#b7e7d7;}.app .nav-item:not(.active):hover{background:#205c50;color:#fff;}
+.app .nav-item.active{background:linear-gradient(135deg,#b7f47b,#61d8a4);color:#123e31;box-shadow:none;}.app .nav-item.active svg{color:#123e31;stroke:#123e31;}
+.app #scan-btn,.app .alert-action-btn,.global-settings-button,#global-settings-dialog .settings-primary-btn{background:linear-gradient(135deg,#075c4b,#087e67);color:white;border:1px solid #16866f;box-shadow:0 4px 12px #075c4b26;}
+.app #reset-btn{background:#e5f0eb;color:#23483e;border-color:#bad3c8;}
+.app .alert-counter.molting{background:#171c25;color:white;border:2px solid white;box-shadow:0 0 0 1px #555;}
+#global-settings-dialog{background:#edf5f0;border-color:#9fc8b5;}
+#global-settings-dialog .global-settings-header{background:linear-gradient(110deg,#073d36,#087e67);}
+#global-settings-dialog .global-settings-card:nth-child(1){background:linear-gradient(145deg,#e5faf0,#c2e9d6);border-top-color:#087e67;}
+#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(145deg,#f0e9fc,#d9c9f1);border-top-color:#6342a1;}
+#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(145deg,#fff5d3,#f5dfa0);border-top-color:#a97616;}
+#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(145deg,#e2f3f9,#c4dfea);border-top-color:#17677a;}
+#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(145deg,#e9f6d7,#c8e8aa);border-top-color:#518238;}
+#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(145deg,#fff0e3,#f4d5be);border-top-color:#a64d39;}
+#global-settings-dialog input[type=range]{accent-color:#087e67;}
+
+/* V8.9 — Emerald Afterglow: rich jewel tones, controlled contrast */
+:root{--background:#dcece7;--text:#17332f;--muted:#47645f;--primary:#087b64;--cyan:#087b64;}
+body{background:linear-gradient(150deg,#b9d8ce 0%,#e8f2ed 36%,#d8d2ed 100%);}
+.app .app-header{background:linear-gradient(115deg,#092f35 0%,#075c50 48%,#16866b 100%);border:1px solid #328a76;box-shadow:0 9px 24px #093c3b30;}
+.app .hero-card{background:linear-gradient(125deg,#074b49 0%,#008b75 53%,#369c63 100%);border:1px solid #69c8a3;}
+.app .stat-card:nth-child(2){background:linear-gradient(135deg,#d9f6c5,#79ce9e);}
+.app .stat-card:nth-child(3){background:linear-gradient(135deg,#fff0b0,#efbc53);}
+.app .stat-card:nth-child(4){background:linear-gradient(135deg,#ffd6df,#eb91ad);}
+.app .stat-card:nth-child(5){background:linear-gradient(135deg,#eee4ff,#b8a0de);}
+.app #smart-alert-strip{background:linear-gradient(110deg,#fff,#e4f4ec 65%,#e6def5);border-color:#91bcb1;}
+body .app .tracking-panel{--reef:#087b64;--panel-wash:#d7eee4;}
+body .app #container-focus{--reef:#246a86;--panel-wash:#dbeaf4;}
+body .app #ai-intelligence{--reef:#6543a0;--panel-wash:#e8def5;}
+body .app #advanced-inspection{--reef:#087b64;--panel-wash:#d9eee5;}
+body .app #population-health{--reef:#347a4b;--panel-wash:#e3efd8;}
+body .app #system-connectivity{--reef:#246a86;--panel-wash:#dbeaf4;}
+body .app #inspection-timeline{--reef:#a25242;--panel-wash:#f3e1d9;}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){background:linear-gradient(150deg,#fff 0%,var(--panel-wash,#e1eee9) 100%);border:1px solid #a9c6bf;border-top:4px solid var(--reef,#087b64);box-shadow:0 6px 18px #123b3522;}
+.app .analysis-card{--tile:#d2f5e5;--tile2:#78cbb0;--ink:#104b3e;border-left:4px solid var(--ink);}
+.app .analysis-card:nth-child(2){--tile:#e8f5c5;--tile2:#a4d17d;--ink:#325222;}
+.app .analysis-card:nth-child(3){--tile:#ffdee7;--tile2:#e8a0b9;--ink:#702340;}
+.app .analysis-card:nth-child(4){--tile:#ede1ff;--tile2:#bba1e7;--ink:#4d307c;}
+.app .analysis-card:nth-child(5){--tile:#ffe9d1;--tile2:#edb47e;--ink:#704019;}
+.app .analysis-card:nth-child(6){--tile:#e0efff;--tile2:#9ebfe0;--ink:#214e75;}
+.app .analysis-card:nth-child(7){--tile:#d0f3eb;--tile2:#76c9be;--ink:#104f4b;}
+.app .analysis-card:nth-child(8){--tile:#fff2bf;--tile2:#e9ca75;--ink:#60470c;}
+.app .bottom-navigation{background:linear-gradient(120deg,#123535,#194f45 70%,#294353);border-color:#417a70;}
+.app .nav-item.active{background:linear-gradient(135deg,#d8f39e,#78d6a7);color:#163e33;}
+#global-settings-dialog .global-settings-header{background:linear-gradient(115deg,#092f35,#087b64 70%,#416c78);}
+#global-settings-dialog .global-settings-card:nth-child(1){background:linear-gradient(145deg,#effbf4,#a8dcca);}
+#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(145deg,#f4edff,#c5b1e7);}
+#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(145deg,#fff7d9,#ebce80);}
+#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(145deg,#eef8ff,#a9cbe0);}
+#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(145deg,#f1f8df,#b8d990);}
+#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(145deg,#fff1e6,#e9bd9f);}
+/* V9.0 Midnight Reef — rich dark surfaces, saturated brand accents */
+:root{color-scheme:dark;--background:#101c29;--surface:#192d3b;--card:#233c4b;--text:#f5fafc;--muted:#bfd1db;--border:#3d5c68;--cyan:#65e8cc;--primary:#087f70;}
+html{color-scheme:dark}body{color:var(--text);background:radial-gradient(ellipse at 0 0,#184c48,transparent 55%),radial-gradient(ellipse at 100% 30%,#392e62,transparent 50%),#101c29;}
+body .app .app-header{background:linear-gradient(110deg,#075e55,#148a70 65%,#316b83)!important;color:white;border:1px solid #56bca5;}
+.app .hero-card{background:linear-gradient(125deg,#00695e,#079b7d 65%,#287d96);color:white;}
+.app .hero-card p{color:#fff}.app #smart-alert-strip{background:linear-gradient(120deg,#203c42,#302c4d);color:#fff;border-color:#527b82}.app .alert-strip-title p{color:#c2d5dc}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){background:linear-gradient(145deg,#253e49,#182735);color:#f5fafc;border:1px solid #456572;border-top:4px solid var(--reef,#45d9b4);box-shadow:0 8px 24px #0003;}
+body .app .tracking-panel{--reef:#59e1bc}body .app #container-focus{--reef:#79c8ff}body .app #ai-intelligence{--reef:#d3a8ff}body .app #advanced-inspection{--reef:#59e1bc}body .app #population-health{--reef:#b3e779}body .app #system-connectivity{--reef:#79c8ff}body .app #inspection-timeline{--reef:#ffc18f}
+.app #ai-intelligence>h3{color:#e1c3ff!important}.app .tracking-panel h3{color:#c8e4e6}.app .report-row{border-color:#456572}.app .report-row span{color:#c3d6df}.app .report-row strong{color:#f5fafc}
+.app .analysis-card{--tile:#27bfa0;--tile2:#127c75;--ink:#fff;background:linear-gradient(140deg,var(--tile),var(--tile2));border:1px solid #ffffff45;border-left:4px solid #ffffff80;box-shadow:0 5px 15px #0002;}
+.app .analysis-card:nth-child(2){--tile:#c4ed82;--tile2:#86c45c;--ink:#153b25}.app .analysis-card:nth-child(3){--tile:#b73e70;--tile2:#92365f;--ink:#fff}.app .analysis-card:nth-child(4){--tile:#8d60cf;--tile2:#6440a5;--ink:#fff}.app .analysis-card:nth-child(5){--tile:#ffd18a;--tile2:#e8a85a;--ink:#492a13}.app .analysis-card:nth-child(6){--tile:#347bb8;--tile2:#285583;--ink:#fff}.app .analysis-card:nth-child(7){--tile:#40bdbd;--tile2:#238589;--ink:#092e35}.app .analysis-card:nth-child(8){--tile:#f5d45e;--tile2:#dcb342;--ink:#473500}
+.app .analysis-card :is(h3,p,.analysis-value){color:var(--ink)!important}.app .stat-card:nth-child(2){background:linear-gradient(135deg,#c2ef9f,#70d5a1)}.app .stat-card:nth-child(3){background:linear-gradient(135deg,#ffe68b,#efb747)}.app .stat-card:nth-child(4){background:linear-gradient(135deg,#ffb2ce,#ef739f)}.app .stat-card:nth-child(5){background:linear-gradient(135deg,#e1caff,#bc98e8)}
+.app .crab-card{background:linear-gradient(145deg,#284652,#1c333e);color:#fff!important;border-color:#53717c}.app .crab-card[data-risk=normal]{background:#194b40;border-color:#4ed49c}.app .crab-card[data-risk=attention]{background:#59451d;border-color:#efc94d}.app .crab-card[data-risk=danger]{background:#632d47;border-color:#ff799c}.app .crab-card[data-risk=molting]{background:#151923;border:2px solid white}.app .crab-card p,.app .crab-risk-label{color:#e5f2f3!important}
+.app :is(.tracking-info,.focus-metric,.process-target,.process-item,.inspection-waiting),.app #system-connectivity .report-row{background:linear-gradient(145deg,#304b58,#223846);color:#fff;border-color:#4b6977}.app :is(.tracking-info,.focus-metric,.process-target,.process-item,.inspection-header,.process-main) :is(p,span,small,strong,h3){color:#e6f2f7!important}.app .process-item.completed{background:#205648}.app .process-item.processing{background:#345481}.app .inspection-success{background:#205648}.app .inspection-success :is(h3,p,small){color:#d2ffe2}.app .snapshot-label{color:#8ef4dc!important}.app .bottom-navigation{background:linear-gradient(120deg,#132e32,#254450);border-color:#63818a}.app .nav-item:not(.active){color:#dceef1}.app .nav-item:not(.active) svg{stroke:#c9e5e6}.app .nav-item.active{background:linear-gradient(135deg,#c4ef83,#64d5ab);color:#15382e}.app .nav-item:not(.active):hover{background:#335866;color:white}
+#global-settings-dialog{color-scheme:dark;background:#172a37;color:white;border-color:#62828b}#global-settings-dialog .global-settings-header{background:linear-gradient(120deg,#08766b,#51458a)}#global-settings-dialog .global-settings-card{background:linear-gradient(145deg,#294953,#213441);color:white;border:1px solid #547481;border-top:4px solid var(--setting-accent)}#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(145deg,#513e73,#302d4c)}#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(145deg,#594723,#393326)}#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(145deg,#304f76,#22364f)}#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(145deg,#34583e,#233e36)}#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(145deg,#624536,#3b3235)}#global-settings-dialog .global-settings-card :is(label,span,p,strong,h3){color:#f2f8fc}#global-settings-dialog :is(.global-setting-row,.settings-theme-preview,.settings-language-preview,.settings-info){background:#142735;color:#e2f4f5;border-color:#567481}#global-settings-dialog .global-settings-card :is(select,input[type=text],option){background:#172a37;color:white;border-color:#65818c}#global-settings-dialog .global-settings-footer{background:#172a37;border-color:#456572}#global-settings-dialog .settings-secondary-btn{background:#324e5e;color:white}#global-settings-dialog input[type=range]{accent-color:#55dcaf}
+/* V9.1 Dark Tropic Glow — one signature palette, controlled bright accents */
+:root{--background:#101a2b;--surface:#1b2b40;--card:#263b50;--text:#f5f8ff;--muted:#c0d1e3;--border:#42596f;--cyan:#65e9cc;--primary:#18b998;}
+body{background:radial-gradient(ellipse at 8% 0%,#20514e 0%,transparent 45%),radial-gradient(ellipse at 95% 8%,#49335b 0%,transparent 38%),linear-gradient(150deg,#101a2b,#16263b 60%,#101a2b);}
+body .app .app-header{background:linear-gradient(108deg,#183650,#155c59 62%,#44345f)!important;border:1px solid #4c8d89;box-shadow:0 8px 28px #0004;}
+.app .brand h1 span{color:#b9f473}.app .brand p{color:#b8e9dc}.app .system-status{background:#c2f3de;color:#124b39;border-color:#7eddb9}.app #notification-btn{background:#2d405b;color:#fff;border-color:#607694}.app .display-tools select,.app .display-tools button{background:#22354b;color:#edf5ff;border-color:#526d83}
+.app .hero-card{background:linear-gradient(125deg,#106a65,#159d83 70%,#32758f);border:1px solid #68dbbc;box-shadow:0 8px 25px #0bba9429}.app .hero-card p{color:#f2fffa}
+.app #smart-alert-strip{background:linear-gradient(105deg,#243e50,#35334e);border-color:#526c84;color:#fff}.app .alert-strip-title h3,.app .alert-strip-title strong{color:#fff}.app .alert-strip-title p{color:#c3d6e6}
+.app .stat-card:nth-child(2){background:linear-gradient(135deg,#b7ef9d,#55cfa3);--stat-ink:#123e31}.app .stat-card:nth-child(3){background:linear-gradient(135deg,#ffe6a0,#f0b84c);--stat-ink:#573800}.app .stat-card:nth-child(4){background:linear-gradient(135deg,#ffc1cf,#f185a2);--stat-ink:#70213f}.app .stat-card:nth-child(5){background:linear-gradient(135deg,#dcd5ff,#ae9de9);--stat-ink:#392566}.app .stat-card{border:1px solid #ffffff60;box-shadow:0 5px 16px #0003}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){background:linear-gradient(150deg,#293f51,#1b2b40 90%);border:1px solid #456077;border-top:3px solid var(--reef,#65e9cc);box-shadow:0 8px 24px #0003;color:var(--text)}
+body .app #ai-intelligence{background:linear-gradient(145deg,#383451,#202c43);--reef:#cfb4ff}body .app .tracking-panel{--reef:#6ce8c7}body .app #container-focus{--reef:#8ac9f8}body .app #population-health{--reef:#b9e982}body .app #inspection-timeline{--reef:#ffd19a}
+.app .analysis-card{--tile:#a4ead7;--tile2:#64c9b5;--ink:#103d39;background:linear-gradient(145deg,var(--tile),var(--tile2));border:1px solid #ffffff55;border-left:4px solid var(--ink);box-shadow:0 4px 12px #0003;text-shadow:none}
+.app .analysis-card:nth-child(2){--tile:#d8f1a8;--tile2:#9bd274;--ink:#29461d}.app .analysis-card:nth-child(3){--tile:#f8bbcc;--tile2:#dc80a6;--ink:#651e42}.app .analysis-card:nth-child(4){--tile:#d9c8ff;--tile2:#ad93df;--ink:#42266c}.app .analysis-card:nth-child(5){--tile:#ffdfae;--tile2:#eda66e;--ink:#663718}.app .analysis-card:nth-child(6){--tile:#c0defc;--tile2:#82b4e3;--ink:#173f65}.app .analysis-card:nth-child(7){--tile:#a5e8e6;--tile2:#68c5ca;--ink:#10474e}.app .analysis-card:nth-child(8){--tile:#fff0b0;--tile2:#dfc16b;--ink:#57400d}
+.app .analysis-card h3{text-shadow:none}.app .analysis-card :is(h3,p,.analysis-value){color:var(--ink)!important}
+.app :is(.tracking-info,.focus-metric,.process-target,.process-item,.inspection-waiting),.app #system-connectivity .report-row{background:linear-gradient(145deg,#344c60,#26384d);border-color:#526c83;color:#fff}.app .focus-metric:nth-child(2){background:linear-gradient(145deg,#514064,#34364f)}.app .focus-metric:nth-child(3){background:linear-gradient(145deg,#255b56,#28434e)}.app .focus-metric:nth-child(4){background:linear-gradient(145deg,#655044,#3f3b4b)}
+.app .crab-card{background:linear-gradient(145deg,#354b60,#26394e);border-color:#587185}.app .crab-card.active,.app .crab-card.scanning{outline-color:#65e9cc;box-shadow:0 0 0 3px #65e9cc33}.app .bottom-navigation{background:linear-gradient(120deg,#1b3447,#283b52);border-color:#64828f}.app .nav-item.active{background:linear-gradient(135deg,#c4ef91,#60d7b8);color:#173d36}.app #scan-btn,.app .alert-action-btn,.global-settings-button,#global-settings-dialog .settings-primary-btn{background:linear-gradient(135deg,#087e6b,#126a83);color:#fff;border-color:#6bd9c2}.app #reset-btn{background:#31475c;color:#fff;border-color:#647c90}
+#global-settings-dialog{background:#1b2b40;border-color:#607b91}#global-settings-dialog .global-settings-header{background:linear-gradient(110deg,#183650,#155c59,#44345f)}#global-settings-dialog .global-settings-card:nth-child(1){background:linear-gradient(145deg,#285c59,#263e50)}#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(145deg,#574575,#35354f)}#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(145deg,#655336,#393849)}#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(145deg,#355d80,#293b56)}#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(145deg,#3d624d,#293e48)}#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(145deg,#705047,#443849)}#global-settings-dialog .global-settings-card h3{color:var(--setting-accent)}#global-settings-dialog .global-settings-footer{background:#1b2b40}
+
+/* V9.2 — Spectrum Luxe: saturated three-stop gradients on quiet dark surfaces */
+:root{--background:#101426;--surface:#1b243a;--card:#242f48;--text:#f7f9ff;--muted:#c1cde2;--cyan:#6de7ef;--primary:#6453ef}
+body{background:radial-gradient(ellipse at 5% 0%,#21395d,transparent 48%),radial-gradient(ellipse at 100% 0%,#38244d,transparent 45%),#101426}
+body .app .app-header{background:linear-gradient(110deg,#163d62,#292b70 60%,#502c69)!important;border-color:#59669b}
+body .app .hero-card{background:linear-gradient(115deg,#0868e8,#4936e9 57%,#a01891)!important;border-color:#b5b6ff;box-shadow:0 8px 24px #2011a455}
+.app .hero-card p{color:#fff}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){background:linear-gradient(145deg,#26334d,#1a2338);border-color:#485675;border-top:3px solid var(--reef,#75dce4)}
+body .app #ai-intelligence{background:linear-gradient(145deg,#322d50,#202940);--reef:#c1a3ff}
+.app .stat-card:nth-child(2){background:linear-gradient(120deg,#075c52,#087d67 55%,#247c3c);--stat-ink:#fff}
+.app .stat-card:nth-child(3){background:linear-gradient(120deg,#ffd35c,#f5a82f 55%,#eb8840);--stat-ink:#342000}
+.app .stat-card:nth-child(4){background:linear-gradient(120deg,#9f174d,#bd2859 55%,#a92f76);--stat-ink:#fff}
+.app .stat-card:nth-child(5){background:linear-gradient(120deg,#10101b,#292339 60%,#493669);--stat-ink:#fff;border-color:#ddd2fa}
+.app .analysis-card{--g1:#075e91;--g2:#087f92;--g3:#087d72;--ink:#fff;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,var(--g1),var(--g2) 55%,var(--g3))!important;border:1px solid #ffffff50;border-left:1px solid #ffffff50;box-shadow:0 5px 15px #0003}
+.app .analysis-card::before,.app .analysis-card::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;background:#ffffff0b;width:150px;height:150px;right:-68px;top:-80px;border:1px solid #ffffff14}
+.app .analysis-card::after{width:105px;height:105px;right:-45px;top:-55px}
+.app .analysis-card:nth-child(2){--g1:#075b56;--g2:#087c55;--g3:#4c7928}
+.app .analysis-card:nth-child(3){--g1:#8d235b;--g2:#a52c6e;--g3:#6b367d}
+.app .analysis-card:nth-child(4){--g1:#4234a8;--g2:#7044b6;--g3:#a12b83}
+.app .analysis-card:nth-child(5){--g1:#91401c;--g2:#b44e28;--g3:#a12e58}
+.app .analysis-card:nth-child(6){--g1:#17469e;--g2:#3555bc;--g3:#633ba0}
+.app .analysis-card:nth-child(7){--g1:#075a73;--g2:#087e81;--g3:#23795a}
+.app .analysis-card:nth-child(8){--g1:#f9d66a;--g2:#f2b84c;--g3:#ed9953;--ink:#382500}
+.app .analysis-card :is(h3,p,.analysis-value){color:var(--ink)!important;text-shadow:none}
+.app .bottom-navigation{background:linear-gradient(120deg,#192841,#2c2544);border-color:#657295}
+.app .nav-item.active,.app #scan-btn,.app .alert-action-btn,.global-settings-button,#global-settings-dialog .settings-primary-btn{background:linear-gradient(115deg,#0755ce,#5941c7 60%,#982780)!important;color:#fff;border-color:#a6a4ee}
+#global-settings-dialog .global-settings-header{background:linear-gradient(115deg,#14518b,#453b9e,#842d80)}
+#global-settings-dialog .global-settings-card:nth-child(1){background:linear-gradient(135deg,#174b68,#225756)}
+#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(135deg,#3c367e,#633866)}
+#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(135deg,#67451f,#6b3545)}
+#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(135deg,#254d83,#413b76)}
+#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(135deg,#20584e,#3e5835)}
+#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(135deg,#75432e,#603252)}
+/* V9.3 — Curated Spectrum Premium: deliberately varied jewel gradients. */
+:root{--background:#101526;--surface:#202a40;--card:#28344b;--text:#f8faff;--muted:#c7d3e6;--cyan:#8ee8e3;--primary:#6955ef}
+body{background:radial-gradient(ellipse at 10% 0%,#253b54,transparent 48%),radial-gradient(ellipse at 95% 40%,#38294a,transparent 55%),#101526}
+body .app .app-header{background:linear-gradient(115deg,#142e43,#204a59 55%,#40305e)!important;border-color:#597088}
+body .app .hero-card{background:linear-gradient(115deg,#0868e8,#4936e9 57%,#a01891)!important}
+body .app .tracking-panel{background:linear-gradient(155deg,#254b55,#202a40 85%);--reef:#70e0d0}
+body .app #container-focus{background:linear-gradient(155deg,#30466b,#202a40 85%);--reef:#8bbaff}
+body .app #ai-intelligence{background:linear-gradient(155deg,#47365d,#252c43 85%);--reef:#d7b9ff}
+body .app #advanced-inspection{background:linear-gradient(145deg,#254b50,#252e44);--reef:#91edc4}
+body .app #population-health{background:linear-gradient(145deg,#354b43,#222c40);--reef:#b8ec95}
+body .app #system-connectivity{background:linear-gradient(145deg,#23465e,#26304b);--reef:#8ad7ff}
+body .app #inspection-timeline{background:linear-gradient(145deg,#513b4b,#282c42);--reef:#ffc5a0}
+.app #ai-intelligence h3{color:#f1ddff}
+.app .analysis-card{--angle:125deg;--g1:#086e80;--g2:#087d77;--g3:#315b9b;--ink:#fff;background:linear-gradient(var(--angle),var(--g1),var(--g2) 52%,var(--g3))!important;border-color:#ffffff55;min-width:0;box-shadow:0 6px 16px #0004}
+.app .analysis-card:nth-child(2){--angle:155deg;--g1:#e1f4a5;--g2:#a9df85;--g3:#61c4a3;--ink:#183d2d}
+.app .analysis-card:nth-child(3){--angle:115deg;--g1:#852450;--g2:#b33b70;--g3:#6842a1;--ink:#fff}
+.app .analysis-card:nth-child(4){--angle:145deg;--g1:#c5b5ff;--g2:#e3b8ed;--g3:#f2accb;--ink:#392453}
+.app .analysis-card:nth-child(5){--angle:120deg;--g1:#f9db92;--g2:#f7b76f;--g3:#ed9c9b;--ink:#502c23}
+.app .analysis-card:nth-child(6){--angle:135deg;--g1:#2454ab;--g2:#3658bf;--g3:#7243a7;--ink:#fff}
+.app .analysis-card:nth-child(7){--angle:160deg;--g1:#c0f5e9;--g2:#75d8d1;--g3:#87b9f4;--ink:#123f51}
+.app .analysis-card:nth-child(8){--angle:115deg;--g1:#9a601d;--g2:#a55a2f;--g3:#943b64;--ink:#fff}
+.app .analysis-card :is(h3,p,.analysis-value){color:var(--ink)!important;text-shadow:none}
+.app .stat-card:nth-child(2){background:linear-gradient(120deg,#076654,#087e62,#31793e);--stat-ink:#fff}
+.app .stat-card:nth-child(3){background:linear-gradient(135deg,#ffe6a0,#f9c75a,#ee9b52);--stat-ink:#402800}
+.app .stat-card:nth-child(4){background:linear-gradient(125deg,#8d214b,#ad315e,#87386d);--stat-ink:#fff}
+.app .stat-card:nth-child(5){background:linear-gradient(125deg,#101119,#262238,#513d72);--stat-ink:#fff;border-color:#e4d9ff}
+.app .bottom-navigation{background:linear-gradient(125deg,#193746,#28334f,#3a2c50);border-color:#647d96}
+.app .nav-item.active{background:linear-gradient(120deg,#0755ce,#5941c7,#982780)!important;color:#fff}
+#global-settings-dialog .global-settings-card:nth-child(1){background:linear-gradient(135deg,#205567,#29445d)}
+#global-settings-dialog .global-settings-card:nth-child(2){background:linear-gradient(135deg,#493b79,#653b65)}
+#global-settings-dialog .global-settings-card:nth-child(3){background:linear-gradient(135deg,#69522c,#49394d)}
+#global-settings-dialog .global-settings-card:nth-child(4){background:linear-gradient(135deg,#2d4f8b,#443a75)}
+#global-settings-dialog .global-settings-card:nth-child(5){background:linear-gradient(135deg,#285d50,#3e5541)}
+#global-settings-dialog .global-settings-card:nth-child(6){background:linear-gradient(135deg,#704733,#593550)}
+
+/* V9.4 Brilliant Spectrum — neutral graphite, bold learning-app colors */
+:root{--background:#141422;--surface:#202033;--card:#29293e;--text:#faf9ff;--muted:#c5c4da;--border:#44445e;--cyan:#a9c5ff;--primary:#6550df;color-scheme:dark}
+html{color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 0%,#292044 0,transparent 43%),radial-gradient(ellipse at 95% 18%,#222d49 0,transparent 42%),#141422;color:var(--text)}
+body .app .app-header{background:linear-gradient(115deg,#302052,#3d2782 52%,#293d85)!important;border:1px solid #6555a5;box-shadow:0 8px 26px #0004}
+body .app .hero-card{background:linear-gradient(115deg,#2056ed,#6038de 55%,#a72bb7)!important;color:white;border:1px solid #9f92ff;box-shadow:0 10px 25px #0004}
+body .app :is(.tracking-panel,#container-focus,#ai-intelligence,#advanced-inspection,#population-health,#system-connectivity,#inspection-timeline,#health-content,#container-content,#feeding-content,#harvest-content){background:linear-gradient(150deg,#27273b,#202033)!important;color:var(--text);border:1px solid #45445e;box-shadow:0 6px 20px #0003;border-top:3px solid var(--reef,#7863e8)}
+body .app .tracking-panel{--reef:#6d8aff}body .app #container-focus{--reef:#827aff}body .app #ai-intelligence{--reef:#bda2ff}body .app #advanced-inspection{--reef:#73d3b5}body .app #population-health{--reef:#a9df83}body .app #system-connectivity{--reef:#75b8f2}body .app #inspection-timeline{--reef:#c2a8f5}
+.app #smart-alert-strip{background:#222237!important;border-color:#4d4969;color:#f7f4ff}
+.app .alert-strip-title p{color:var(--muted)}
+.app .stat-card:nth-child(2){background:linear-gradient(125deg,#176a49,#218858)!important;--stat-ink:#fff}
+.app .stat-card:nth-child(3){background:linear-gradient(125deg,#ffdb67,#ffc83d)!important;--stat-ink:#302000}
+.app .stat-card:nth-child(4){background:linear-gradient(125deg,#a61f52,#c52c60)!important;--stat-ink:#fff}
+.app .stat-card:nth-child(5){background:linear-gradient(125deg,#090910,#242239)!important;--stat-ink:#fff;border-color:#b9b1d3}
+.app .analysis-card{--angle:135deg;--g1:#284be0;--g2:#394dd6;--g3:#5152c6;--ink:#fff;border:1px solid #ffffff30!important;border-radius:14px;position:relative;overflow:hidden;box-shadow:0 4px 12px #0003}
+.app .analysis-card:nth-child(2){--g1:#afe77d;--g2:#91d58a;--g3:#72c59e;--ink:#173822}
+.app .analysis-card:nth-child(3){--g1:#ad2866;--g2:#a33180;--g3:#81328e;--ink:#fff}
+.app .analysis-card:nth-child(4){--g1:#5530b1;--g2:#693bc2;--g3:#7947c6;--ink:#fff}
+.app .analysis-card:nth-child(5){--g1:#ffcc56;--g2:#ffc062;--g3:#f4a456;--ink:#472b08}
+.app .analysis-card:nth-child(6){--g1:#2355ac;--g2:#2865ae;--g3:#286fa8;--ink:#fff}
+.app .analysis-card:nth-child(7){--g1:#13716e;--g2:#186e87;--g3:#28649a;--ink:#fff}
+.app .analysis-card:nth-child(8){--g1:#cfc0ff;--g2:#bdbbff;--g3:#a6b9ff;--ink:#30235f}
+.app .analysis-card::after{content:"";position:absolute;right:-32px;top:-42px;width:110px;height:110px;border-radius:50%;border:18px solid #ffffff0d;pointer-events:none}
+.app .analysis-card :is(h3,p,.analysis-value){color:var(--ink)!important;position:relative;z-index:1}
+.app .bottom-navigation{background:#242438!important;border-color:#514c70;box-shadow:0 10px 25px #0006}
+.app .nav-item:not(.active){color:#c5bfdc}.app .nav-item:not(.active) svg{color:#bfb5dd;stroke:#bfb5dd}
+.app .nav-item.active,.app #scan-btn,.app .alert-action-btn,.global-settings-button,#global-settings-dialog .settings-primary-btn{background:linear-gradient(135deg,#4058e8,#6542df)!important;color:white;border-color:#8d80f0}
+#global-settings-dialog{background:#181827!important;color:#f8f6ff;color-scheme:dark;border-color:#514c70}
+#global-settings-dialog .global-settings-header{background:linear-gradient(115deg,#302052,#3d2782,#293d85)!important}
+#global-settings-dialog .global-settings-card:nth-child(n){background:linear-gradient(145deg,#28283f,#222234)!important;color:#f8f6ff;border:1px solid #4e496b;border-top:3px solid var(--setting-accent,#a99aff)}
+#global-settings-dialog .global-settings-card :is(label,span,p,strong,h3){color:#e8e4fa}
+#global-settings-dialog :is(.global-setting-row,.settings-theme-preview,.settings-language-preview,.settings-info){background:#1d1d30!important;border-color:#45445e;color:#e8e4fa}
+#global-settings-dialog .global-settings-card :is(select,input[type=text],option){background:#171727;color:#f5f2ff;border-color:#565174}
+#global-settings-dialog .global-settings-footer{background:#202033;border-color:#45445e}
+#global-settings-dialog .settings-secondary-btn{background:#33324b;color:#f5f2ff;border-color:#565174}

@@ -1,0 +1,50 @@
+SCYVIA X4 V8.2 — Global Language & Malay Voice
+
+1. Simpan folder V8 lama sebagai backup.
+2. Extract ZIP ini; jangan buka index.html terus dari ZIP.
+3. Buka folder SCYVIA-X4-V8.2 dalam VS Code. Jalankan index.html melalui Live Server (atau buka dalam browser desktop untuk ujian local file).
+4. Settings > App Language > Bahasa Melayu. Pastikan Sync voice with app language aktif. Pilih Audio Melayu terbina dalam (sintetik), tekan Uji Suara, hidupkan Amaran Suara, kemudian Simpan Tetapan.
+5. Uji scan mengikut turutan 01,05,02,06,03,07,04,08. Amaran sebenar masih simulasi. Audio Melayu ialah sintesis eSpeak, bukan suara neural atau rakaman manusia. 25 fail MP3: ujian dan 3 jenis amaran untuk setiap 8 bekas. Fail MP3 perlu kekal di folder audio/ms.
+6. Bahasa lain masih menggunakan suara serasi browser. Terjemahan antaramuka menggunakan kamus tempatan; beberapa frasa khusus, mesej sistem dan catatan bebas mungkin kekal dalam bahasa asal. Nama saintifik, ID dan data numerik tidak diubah.
+7. Untuk telefon gunakan Live Server melalui rangkaian yang dibenarkan; autoplay mungkin memerlukan ketukan pengguna. Belum ada pemasangan PWA lengkap, backend, Gemini atau kawalan perkakasan sebenar.
+
+8. V8.2: Butang Sound, Voice dan Voice Settings dibuang daripada Smart Alert Center. Semua kawalan audio kekal dalam Global Settings.
+
+V8.4 Ocean Fusion Vibrant: visual CSS only; all V8.2 functions retained.
+
+V8.5 Tropical Reef: bright daylight canvas, saturated cards, original alert logic and audio retained. Custom recordings can replace audio/ms files; no voice cloning included.
+
+V8.6 Aurora Lagoon — kemas kini CSS sahaja.
+
+V8.8 Emerald Social: CSS baharu sahaja. Audio sintetik asal kekal; tiada klon suara.
+
+V8.9 Emerald Afterglow: perubahan tema CSS sahaja. Audio dan fungsi asal dikekalkan.
+
+V9.0 Midnight Reef: tema CSS baharu. Audio Melayu masih sintetik; tiada klon suara.
+
+V9.1 Dark Tropic Glow: perubahan tema sahaja. Audio Melayu masih sintetik.
+
+V9.2 Spectrum Luxe: perubahan visual CSS sahaja. Audio Melayu asal dikekalkan.
+
+V9.3: Curated Spectrum Premium. Perubahan CSS sahaja; audio dan logik kekal.
+
+V9.4 Brilliant Spectrum: tema visual baharu; kod JS dan audio tidak diubah.
+
+V9.5: Settings > Display & Appearance: pilih 5 tema, pratonton langsung, Save Settings untuk simpan. Tutup tanpa simpan untuk kembali kepada tema asal. Status risiko kekal konsisten. Audio Melayu lama tidak berubah.
+
+V9.6 Royal Copper: Warna ilustrasi ketam ditukar kepada merah tembaga dan jingga keemasan. Ilustrasi molting kekal pucat; indikator status dan semua tema kekal.
+
+V9.7: Malay Voice Studio. Pilih bahasa suara Melayu (ms), kemudian Malay Male/Female atau Custom Voice. Male/Female memerlukan suara peranti yang sepadan; jika tiada, audio sintetik lama digunakan. Sampel asal pengguna hanya dimainkan melalui butang sampel, bukan sebagai amaran. Import rakaman setiap amaran melalui pemilih 25 slot; rakaman disimpan dalam IndexedDB browser, bukan fail ZIP. Pilih Custom Voice dan Save Settings untuk penggunaan automatik. Tiada klon suara dihasilkan. Jika storan fail tempatan gagal, gunakan Live Server. Audio lama, lima tema dan fungsi asal kekal.
+
+V9.8 Universal PWA
+Buka melalui Live Server untuk ujian paparan. localhost menyokong service worker; IP HTTP telefon tidak. Untuk pemasangan penuh dan offline, hos folder melalui HTTPS. Buka sekali dalam talian sebelum menguji offline. Rakaman peribadi asal dikeluarkan daripada edisi yang akan dikongsi; import rakaman kekal tersedia secara tempatan. Data simulasi sahaja, bukan AI sebenar.
+
+V9.8.1: App & Installation dipindahkan ke Settings; header mudah alih dikemas kini; salinan V9.7 dan sampel suara peribadi dikeluarkan. Pilih Auto Display. Untuk cache offline gunakan localhost atau HTTPS.
+
+V9.8.2: Grid desktop dengan dua baris panel sejajar dan timeline selebar dashboard. Paparan mobile asal V9.8.1 dikekalkan.
+
+V9.8.4: desktop bento uses shared grid rows, with a full-width timeline. Panel height follows row content.
+
+V9.8.5: Inspection Details and AI Decision Support use selected container session records; image quality is not measured. Simulation only.
+
+V9.8.6: Compact Crab Profile and Feeding Plan; demo values only.

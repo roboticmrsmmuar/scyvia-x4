@@ -1,0 +1,3430 @@
+
+/* =========================================
+   SCYVIA X4 — SMART AQUACULTURE PWA
+   Ocean Fusion Pro
+   MRSM MUAR | CITEC 2027
+========================================= */
+
+:root {
+    --background: #080d1c;
+    --surface: #111b30;
+    --card: #172440;
+    --card-hover: #203354;
+
+    --primary: #5268ff;
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --emerald: #34d399;
+    --coral: #fb923c;
+
+    --normal: #22c55e;
+    --attention: #facc15;
+    --danger: #f43f5e;
+    --molting: #000000;
+
+    --text: #f8fafc;
+    --muted: #a3b4d2;
+    --border: #2c3d60;
+
+    --radius: 22px;
+    --shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(82,104,255,.13),
+            transparent 45%
+        ),
+        var(--background);
+
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    transition: .2s ease;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* MAIN APPLICATION */
+
+.app {
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 24px;
+    padding-bottom: 120px;
+}
+
+/* HEADER */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    background: rgba(17,27,48,.95);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 22px;
+    margin-bottom: 32px;
+
+    box-shadow: var(--shadow);
+}
+
+.brand h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    line-height: 1.2;
+}
+
+.brand h1 span {
+    color: var(--cyan);
+}
+
+.brand p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* SYSTEM STATUS */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    background: rgba(34,211,238,.08);
+    border: 1px solid rgba(34,211,238,.2);
+
+    color: var(--cyan);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    flex-shrink: 0;
+}
+
+#notification-btn {
+    background: var(--card);
+    color: var(--text);
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+#notification-btn:hover {
+    background: var(--card-hover);
+}
+
+/* PAGE CONTENT */
+
+.page {
+    animation: pageEnter .35s ease;
+}
+
+.page[hidden] {
+    display: none !important;
+}
+
+.page > h2 {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -.8px;
+}
+
+.page > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* DASHBOARD SUMMARY */
+
+#farm-summary {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.hero-card {
+    grid-column: 1 / -1;
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #2449cf,
+        #5268ff 55%,
+        #8549cf
+    );
+
+    border-radius: 26px;
+    padding: 30px;
+    min-height: 210px;
+    box-shadow: var(--shadow);
+}
+
+.hero-card h2 {
+    font-size: 58px;
+    line-height: 1.15;
+}
+
+.hero-card p {
+    color: #dce4ff;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: .25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    font-weight: 750;
+    margin: 8px 0;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* DASHBOARD PANELS */
+
+.tracking-panel,
+#population-health,
+#container-focus,
+#inspection-timeline,
+#system-connectivity,
+#health-content,
+#container-content,
+#feeding-content,
+#harvest-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+#farm-summary:empty,
+#population-health:empty,
+#container-focus:empty,
+#inspection-timeline:empty,
+#system-connectivity:empty,
+#health-content:empty,
+#container-content:empty,
+#feeding-content:empty,
+#harvest-content:empty {
+    display: none;
+}
+
+.tracking-panel h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.tracking-panel h3 {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 18px 0 12px;
+}
+
+/* TRACKING STATUS */
+
+#tracking-status {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tracking-info {
+    background: var(--background);
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.tracking-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tracking-info strong {
+    color: var(--cyan);
+    font-size: 18px;
+}
+
+/* CRAB HOMESTAY */
+
+.crab-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.crab-card {
+    position: relative;
+    min-width: 0;
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.crab-card:hover {
+    transform: translateY(-3px);
+    background: var(--card-hover);
+}
+
+.crab-card.active,
+.crab-card.scanning {
+    border: 2px solid var(--cyan);
+
+    box-shadow:
+        0 0 20px rgba(34,211,238,.3),
+        inset 0 0 15px rgba(34,211,238,.08);
+
+    background: #12324c;
+}
+
+.crab-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.crab-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.crab-visual {
+    position: relative;
+    background: #0c1424;
+    border: 1px solid #465771;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.crab-visual img,
+.crab-visual svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* HEALTH STATUS INDICATORS */
+
+.health-dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.7);
+}
+
+.health-dot.normal {
+    background: var(--normal);
+}
+
+.health-dot.attention {
+    background: var(--attention);
+}
+
+.health-dot.danger {
+    background: var(--danger);
+}
+
+.health-dot.molting {
+    background: var(--molting);
+    border: 2px solid #e2e8f0;
+}
+
+.health-dot.pending {
+    background: #64748b;
+}
+
+/* ARUCO SCANNING ANIMATION */
+
+.crab-card.scanning .crab-visual::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+
+    background: var(--cyan);
+    box-shadow: 0 0 15px var(--cyan);
+
+    animation: scanLine 1.5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanLine {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+/* STATUS LEGEND */
+
+#status-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* INSPECTION PROGRESS */
+
+#scan-progress {
+    margin: 20px 0;
+}
+
+.progress-track {
+    height: 8px;
+    background: #263654;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--cyan)
+    );
+
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+/* MAIN BUTTONS */
+
+#scan-btn {
+    background: linear-gradient(
+        110deg,
+        #5268ff,
+        #7959e9
+    );
+
+    color: white;
+    font-weight: 700;
+    padding: 15px 24px;
+    border-radius: 14px;
+
+    box-shadow: 0 6px 20px
+        rgba(82,104,255,.25);
+}
+
+#scan-btn:hover:not(:disabled) {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+#reset-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+
+    padding: 15px 22px;
+    margin-left: 8px;
+    border-radius: 14px;
+}
+
+/* AI CAMERA SNAPSHOT */
+
+.snapshot {
+    position: relative;
+    overflow: hidden;
+
+    background: #060a12;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    margin: 18px 0;
+}
+
+.snapshot img,
+.snapshot svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.snapshot-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    background: rgba(8,13,28,.9);
+    color: var(--cyan);
+
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+/* ANALYSIS MODULES */
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.analysis-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 17px;
+}
+
+.analysis-card h3 {
+    color: var(--cyan);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.analysis-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.analysis-value {
+    font-size: 28px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+/* ANALYSIS REPORT ROWS */
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.report-row:last-child {
+    border-bottom: none;
+}
+
+.report-row span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.report-row strong {
+    font-size: 14px;
+    text-align: right;
+}
+
+/* FEEDING DECISIONS */
+
+.feed {
+    color: var(--emerald);
+}
+
+.review {
+    color: var(--attention);
+}
+
+.skip {
+    color: var(--violet);
+}
+
+/* INSPECTION HISTORY */
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    background: rgba(34,211,238,.12);
+    color: var(--cyan);
+    border-radius: 12px;
+}
+
+/* SINGLE BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+
+    width: calc(100% - 32px);
+    max-width: 800px;
+    padding: 10px;
+
+    background: rgba(17,27,48,.96);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid #34476c;
+    border-radius: 22px;
+
+    box-shadow: 0 12px 45px rgba(0,0,0,.5);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 60px;
+    padding: 12px 5px;
+
+    background: transparent;
+    color: var(--muted);
+    border-radius: 14px;
+    font-size: 12px;
+}
+
+.nav-item.active {
+    background: linear-gradient(
+        135deg,
+        #3549c2,
+        #6047b8
+    );
+
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.nav-item:hover {
+    color: white;
+    background-color: var(--card-hover);
+}
+
+.nav-item svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* PAGE ANIMATION */
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34476c;
+    border-radius: 10px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .app {
+        padding: 20px;
+        padding-bottom: 115px;
+    }
+
+    #farm-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .app {
+        padding: 12px;
+        padding-bottom: 115px;
+    }
+
+    .app-header {
+        padding: 16px;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+
+    .brand p {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .page > h2 {
+        font-size: 25px;
+    }
+
+    .hero-card {
+        padding: 22px;
+        min-height: 180px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 25px;
+    }
+
+    #farm-summary {
+        gap: 10px;
+    }
+
+    .tracking-panel,
+    #population-health,
+    #container-focus,
+    #inspection-timeline,
+    #system-connectivity,
+    #health-content,
+    #container-content,
+    #feeding-content,
+    #harvest-content {
+        padding: 15px;
+        border-radius: 18px;
+    }
+
+    /* Maintain four containers per level */
+
+    .crab-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .crab-card {
+        padding: 5px;
+        border-radius: 10px;
+    }
+
+    .crab-card h4 {
+        font-size: 9px;
+    }
+
+    .crab-card p {
+        font-size: 9px;
+    }
+
+    .crab-visual {
+        padding: 4px;
+        border-radius: 7px;
+    }
+
+    .tracking-info {
+        padding: 9px;
+    }
+
+    .tracking-info p {
+        font-size: 10px;
+    }
+
+    .tracking-info strong {
+        font-size: 13px;
+    }
+
+    .analysis-grid {
+        gap: 10px;
+    }
+
+    .analysis-card {
+        padding: 13px;
+    }
+
+    .bottom-navigation {
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 6px;
+        gap: 3px;
+        border-radius: 18px;
+    }
+
+    .nav-item {
+        font-size: 10px;
+        padding: 8px 2px;
+        min-height: 55px;
+    }
+
+    #scan-btn,
+    #reset-btn {
+        font-size: 13px;
+        padding: 12px 15px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================
+   SCYVIA X4 — PREMIUM UI UPGRADE V2
+========================================== */
+
+:root {
+    --background: #090f21;
+    --surface: #111c33;
+    --card: #172440;
+    --primary: #5268ff;
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --border: #304465;
+}
+
+/* Premium background */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(34,211,238,.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(139,92,246,.16),
+            transparent 40%
+        ),
+        #090f21;
+}
+
+/* Modern header */
+
+.app-header {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(23,36,64,.98),
+            rgba(17,27,48,.98)
+        );
+
+    border: 1px solid #34476c;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px #00000030;
+}
+
+.brand h1 {
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.brand h1 span {
+    color: #22d3ee;
+    text-shadow: 0 0 20px #22d3ee50;
+}
+
+/* Premium hero banner */
+
+.hero-card {
+    isolation: isolate;
+
+    background: linear-gradient(
+        120deg,
+        #2448bc 0%,
+        #4058e9 48%,
+        #7842bb 100%
+    );
+
+    border: 1px solid #8092ff80;
+    border-radius: 28px;
+    min-height: 240px;
+
+    box-shadow:
+        0 15px 40px #263ec233,
+        inset 0 1px 0 #ffffff30;
+}
+
+.hero-card::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    top: -140px;
+    right: -80px;
+
+    border: 1px solid #ffffff22;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 30px #ffffff08,
+        0 0 0 60px #ffffff06,
+        0 0 0 90px #ffffff04;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-card h2 {
+    font-size: clamp(48px, 6vw, 76px);
+    letter-spacing: -3px;
+}
+
+.hero-card svg {
+    filter: drop-shadow(
+        0 12px 15px #00000040
+    );
+}
+
+/* Individual statistic cards */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    min-height: 150px;
+    background: linear-gradient(
+        145deg,
+        #1d2b48,
+        #141f35
+    );
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--stat-accent);
+}
+
+.stat-card:nth-child(2) {
+    --stat-accent: #34d399;
+}
+
+.stat-card:nth-child(3) {
+    --stat-accent: #facc15;
+}
+
+.stat-card:nth-child(4) {
+    --stat-accent: #fb7185;
+}
+
+.stat-card:nth-child(5) {
+    --stat-accent: #a78bfa;
+}
+
+.stat-card h3 {
+    font-size: 40px;
+    letter-spacing: -1.5px;
+}
+
+/* Premium panel styling */
+
+.tracking-panel,
+#population-health,
+#container-focus,
+#inspection-timeline,
+#system-connectivity,
+#health-content,
+#container-content,
+#feeding-content,
+#harvest-content {
+    background: linear-gradient(
+        145deg,
+        #16223c,
+        #111b30
+    );
+
+    border: 1px solid #304465;
+    border-radius: 24px;
+}
+
+/* Container cards */
+
+.crab-card {
+    background: linear-gradient(
+        145deg,
+        #263653,
+        #172440
+    );
+
+    border: 1px solid #405474;
+    border-radius: 18px;
+}
+
+.crab-card.active {
+    border-color: #22d3ee;
+
+    background: linear-gradient(
+        145deg,
+        #16415f,
+        #182d50
+    );
+
+    box-shadow:
+        0 0 0 2px #22d3ee22,
+        0 0 25px #22d3ee30;
+}
+
+/* Natural crab visuals */
+
+.crab-visual {
+    background: #101722;
+    border: 1px solid #52617a;
+    padding: 8px;
+}
+
+.crab-visual svg {
+    border-radius: 8px;
+}
+
+/* Clear health indicators */
+
+.health-dot {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.health-dot.normal {
+    box-shadow: 0 0 9px #22c55e70;
+}
+
+.health-dot.attention {
+    box-shadow: 0 0 9px #facc1570;
+}
+
+.health-dot.danger {
+    box-shadow: 0 0 9px #f43f5e70;
+}
+
+.health-dot.molting {
+    background: #000000;
+    border: 2px solid #ffffff;
+}
+
+/* Premium analysis cards */
+
+.analysis-card {
+    background: linear-gradient(
+        145deg,
+        #1e2d49,
+        #172440
+    );
+
+    border-radius: 18px;
+    transition:
+        transform .25s ease,
+        border-color .25s ease;
+}
+
+.analysis-card:nth-child(4n+1) h3 {
+    color: #67e8f9;
+}
+
+.analysis-card:nth-child(4n+2) h3 {
+    color: #a5b4fc;
+}
+
+.analysis-card:nth-child(4n+3) h3 {
+    color: #fbbf24;
+}
+
+.analysis-card:nth-child(4n+4) h3 {
+    color: #c4b5fd;
+}
+
+/* Keep snapshots at a comfortable size */
+
+.snapshot {
+    max-width: 620px;
+    margin: 20px auto;
+    border: 1px solid #405474;
+}
+
+/* Professional bottom navigation */
+
+.bottom-navigation {
+    background: rgba(17,27,48,.96);
+    border: 1px solid #405474;
+    border-radius: 24px;
+    backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 15px 45px #00000080,
+        inset 0 1px 0 #ffffff12;
+}
+
+.nav-item.active {
+    background: linear-gradient(
+        145deg,
+        #4b63ec,
+        #704ac9
+    );
+
+    box-shadow:
+        0 5px 15px #5268ff33;
+}
+
+.nav-item.active svg {
+    filter: drop-shadow(
+        0 0 5px #ffffff40
+    );
+}
+
+/* Smooth interactions */
+
+@media (hover: hover) {
+
+    .analysis-card:hover {
+        transform: translateY(-3px);
+        border-color: #5268ff;
+    }
+
+    .crab-card:hover {
+        transform: translateY(-4px);
+        border-color: #22d3ee;
+    }
+
+    .nav-item:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* Responsive desktop dashboard */
+
+@media (min-width: 1100px) {
+
+    #overview {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.4fr)
+            minmax(0, 1fr);
+
+        gap: 24px;
+        align-items: start;
+    }
+
+    #overview > h2,
+    #overview > p,
+    #farm-summary,
+    .tracking-panel {
+        grid-column: 1 / -1;
+    }
+
+    #overview > p {
+        margin-bottom: 0;
+    }
+
+    #population-health {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    #system-connectivity {
+        grid-column: 2;
+        grid-row: 4;
+    }
+
+    .tracking-panel {
+        grid-row: 5;
+    }
+
+    #container-focus {
+        grid-column: 1;
+        grid-row: 6;
+    }
+
+    #inspection-timeline {
+        grid-column: 2;
+        grid-row: 6;
+    }
+
+    #overview > section,
+    #overview > div {
+        margin-bottom: 0;
+    }
+}
+
+/* Mobile finishing */
+
+@media (max-width: 600px) {
+
+    .hero-card {
+        min-height: 180px;
+        padding: 20px;
+    }
+
+    .stat-card {
+        min-height: 120px;
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 30px;
+    }
+
+    .crab-card {
+        padding: 5px;
+        border-radius: 10px;
+    }
+
+    .crab-visual {
+        padding: 3px;
+    }
+
+    .health-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .bottom-navigation {
+        bottom: max(
+            10px,
+            env(safe-area-inset-bottom)
+        );
+
+        border-radius: 20px;
+    }
+}
+
+/* Accessible reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   SCYVIA X4 — INTELLIGENT INSPECTION UI
+========================================== */
+
+#advanced-inspection {
+    background: linear-gradient(
+        145deg,
+        #172947,
+        #10192e
+    );
+
+    border: 1px solid #38547d;
+    border-radius: 22px;
+    padding: 22px;
+    margin: 24px 0;
+}
+
+.inspection-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.inspection-header h3 {
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 0;
+    margin: 0;
+}
+
+.inspection-header p {
+    color: #9fb5d7;
+    font-size: 12px;
+}
+
+.inspection-icon {
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        135deg,
+        #234d79,
+        #28377c
+    );
+
+    border-radius: 16px;
+    border: 1px solid #4882ae;
+}
+
+.inspection-waiting {
+    padding: 25px;
+    color: #9fb5d7;
+    text-align: center;
+
+    background: #0c1629;
+    border: 1px dashed #3c5375;
+    border-radius: 15px;
+}
+
+.process-target {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    background: #0d172c;
+    border-radius: 15px;
+    padding: 16px;
+    border: 1px solid #355278;
+}
+
+.process-target span {
+    color: #67e8f9;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.process-target strong {
+    color: #ffffff;
+    font-size: 26px;
+}
+
+.process-target small {
+    color: #a3b4d2;
+}
+
+.process-main {
+    padding: 30px 10px;
+    text-align: center;
+}
+
+.process-main h3 {
+    color: #ffffff;
+    margin-top: 16px;
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+.process-main p {
+    color: #9fb5d7;
+    font-size: 13px;
+}
+
+.processing-orbit {
+    position: relative;
+
+    width: 90px;
+    height: 90px;
+
+    display: grid;
+    place-items: center;
+
+    margin: auto;
+
+    background: radial-gradient(
+        circle,
+        #254772,
+        #14243f
+    );
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 30px #22d3ee20;
+}
+
+.processing-orbit::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+
+    border: 3px solid #30476d;
+    border-top-color: #22d3ee;
+    border-right-color: #a78bfa;
+
+    border-radius: 50%;
+
+    animation: orbitSpin 1.5s linear infinite;
+}
+
+@keyframes orbitSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.process-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 10px;
+
+    color: #a3b4d2;
+    font-size: 12px;
+}
+
+.process-progress-label strong {
+    color: #67e8f9;
+}
+
+.process-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.process-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px;
+
+    border-radius: 12px;
+
+    background: #111b30;
+    border: 1px solid #2c3d60;
+
+    font-size: 13px;
+}
+
+.process-item small {
+    margin-left: auto;
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+.process-indicator {
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+    background: #64748b;
+    flex-shrink: 0;
+}
+
+.process-item.completed {
+    color: #34d399;
+}
+
+.completed .process-indicator {
+    background: #34d399;
+}
+
+.process-item.processing {
+    background: #183653;
+    border-color: #22d3ee;
+    color: #ffffff;
+}
+
+.processing .process-indicator {
+    background: #22d3ee;
+
+    animation: indicatorPulse 1s infinite;
+}
+
+@keyframes indicatorPulse {
+    0%, 100% {
+        box-shadow: 0 0 5px #22d3ee;
+    }
+
+    50% {
+        box-shadow: 0 0 16px #22d3ee;
+    }
+}
+
+.process-item.pending {
+    opacity: .65;
+}
+
+.inspection-success {
+    background: linear-gradient(
+        145deg,
+        #153c36,
+        #102b30
+    );
+
+    border: 1px solid #34d39960;
+    border-radius: 18px;
+
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.success-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 15px;
+
+    background: #34d399;
+    color: #064e3b;
+
+    border-radius: 50%;
+    font-size: 38px;
+    font-weight: bold;
+
+    box-shadow: 0 0 30px #34d39935;
+
+    animation: successEnter .4s ease;
+}
+
+.inspection-success h3 {
+    color: #6ee7b7;
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+.inspection-success p {
+    color: #d1fae5;
+    font-size: 14px;
+}
+
+.inspection-success small {
+    color: #9abfb3;
+}
+
+@keyframes successEnter {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+
+    #advanced-inspection {
+        padding: 15px;
+    }
+
+    .process-item {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .process-item small {
+        font-size: 9px;
+    }
+
+    .inspection-header h3 {
+        font-size: 16px;
+    }
+}
+
+/* ==========================================
+   SCYVIA X4 — ADAPTIVE WIDE DASHBOARD V4
+========================================== */
+
+/* Use the available screen width */
+
+.app {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+}
+
+/* Prevent oversized crab illustrations */
+
+.crab-visual svg {
+    max-height: 140px;
+}
+
+/* ==========================================
+   WIDE SCREEN DASHBOARD
+========================================== */
+
+@media (min-width: 1400px) {
+
+    .app {
+        padding: 20px 28px 120px;
+    }
+
+    #overview:not([hidden]) {
+        display: grid;
+
+        grid-template-columns:
+            repeat(12, minmax(0, 1fr));
+
+        grid-template-areas:
+            "title title title title title title title title title title title title"
+            "subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle"
+            "summary summary summary summary summary summary summary summary summary summary summary summary"
+            "tracking tracking tracking tracking tracking tracking focus focus focus focus focus focus"
+            "population population population population connectivity connectivity connectivity connectivity timeline timeline timeline timeline";
+
+        gap: 18px;
+        align-items: start;
+    }
+
+    #overview > h2 {
+        grid-area: title;
+    }
+
+    #overview > p {
+        grid-area: subtitle;
+        margin: 0;
+    }
+
+    #farm-summary {
+        grid-area: summary;
+
+        display: grid;
+        grid-template-columns:
+            2fr repeat(4, 1fr);
+
+        gap: 14px;
+        margin: 0;
+    }
+
+    .hero-card {
+        grid-column: auto;
+        min-height: 160px;
+        height: 100%;
+        padding: 20px;
+    }
+
+    .hero-card h2 {
+        font-size: 48px;
+    }
+
+    .hero-card p {
+        font-size: 12px;
+    }
+
+    .stat-card {
+        min-height: 160px;
+        padding: 20px;
+    }
+
+    .tracking-panel {
+        grid-area: tracking;
+    }
+
+    #container-focus {
+        grid-area: focus;
+    }
+
+    #population-health {
+        grid-area: population;
+    }
+
+    #system-connectivity {
+        grid-area: connectivity;
+    }
+
+    #inspection-timeline {
+        grid-area: timeline;
+    }
+
+    .tracking-panel,
+    #container-focus,
+    #population-health,
+    #system-connectivity,
+    #inspection-timeline {
+        min-width: 0;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .crab-grid {
+        gap: 8px;
+    }
+
+    .crab-card {
+        padding: 10px;
+    }
+
+    .crab-visual svg {
+        max-height: 110px;
+    }
+
+    .snapshot {
+        max-width: 420px;
+        margin: 12px auto;
+    }
+
+    .analysis-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .analysis-card {
+        padding: 14px;
+    }
+
+    .analysis-card h3 {
+        font-size: 13px;
+    }
+
+    .analysis-card p {
+        font-size: 13px;
+    }
+
+    .report-row {
+        padding: 10px 0;
+    }
+
+    .timeline-item {
+        padding: 10px 0;
+    }
+
+    #advanced-inspection {
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .process-main {
+        padding: 18px 8px;
+    }
+
+    .process-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 6px;
+    }
+
+    .process-item {
+        padding: 8px;
+        font-size: 11px;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .processing-orbit {
+        width: 60px;
+        height: 60px;
+    }
+
+    .bottom-navigation {
+        max-width: 1000px;
+    }
+}
+
+/* ==========================================
+   ULTRA-WIDE SCREEN
+========================================== */
+
+@media (min-width: 2200px) {
+
+    .app {
+        padding-left: 36px;
+        padding-right: 36px;
+    }
+
+    #overview:not([hidden]) {
+
+        grid-template-areas:
+            "title title title title title title title title title title title title"
+            "subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle subtitle"
+            "summary summary summary summary summary summary summary summary summary summary summary summary"
+            "tracking tracking tracking tracking tracking focus focus focus focus population population population"
+            "tracking tracking tracking tracking tracking focus focus focus focus connectivity connectivity connectivity"
+            "timeline timeline timeline timeline timeline timeline timeline timeline timeline timeline timeline timeline";
+    }
+
+    .analysis-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   MOBILE AND TABLET PROTECTION
+========================================== */
+
+@media (max-width: 1399px) {
+
+    .app {
+        max-width: 1500px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .app {
+        padding: 12px;
+        padding-bottom: 115px;
+    }
+
+    .crab-visual svg {
+        max-height: 90px;
+    }
+}
+
+/* ==========================================
+   SCYVIA X4 — ADAPTIVE UI V5
+   Desktop | Mobile | Robot Terminal
+========================================== */
+
+/* DISPLAY SETTINGS */
+
+.display-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.display-tools select,
+.display-tools button {
+    background: #172440;
+    color: #f8fafc;
+    border: 1px solid #405474;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.display-tools button:hover {
+    border-color: #67e8f9;
+    color: #67e8f9;
+}
+
+/* ADAPTIVE APPLICATION */
+
+body[data-display] .app {
+    width: 100%;
+    max-width: none;
+    padding: 16px 24px 110px;
+    margin: auto;
+}
+
+body[data-display] .app-header {
+    padding: 14px 20px;
+    margin-bottom: 18px;
+}
+
+body[data-display] #overview:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "title"
+        "subtitle"
+        "summary"
+        "tracking"
+        "focus"
+        "analysis"
+        "process"
+        "population"
+        "connectivity"
+        "timeline";
+    gap: 14px;
+    align-items: start;
+}
+
+body[data-display] #overview > * {
+    grid-row: auto;
+    grid-column: auto;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+#overview > h2 {
+    grid-area: title !important;
+}
+
+#overview > p {
+    grid-area: subtitle !important;
+}
+
+#farm-summary {
+    grid-area: summary !important;
+}
+
+.tracking-panel {
+    grid-area: tracking !important;
+}
+
+#container-focus {
+    grid-area: focus !important;
+}
+
+#population-health {
+    grid-area: population !important;
+}
+
+#system-connectivity {
+    grid-area: connectivity !important;
+}
+
+#inspection-timeline {
+    grid-area: timeline !important;
+}
+
+#advanced-inspection {
+    grid-area: process !important;
+}
+
+#ai-intelligence {
+    grid-area: analysis !important;
+    background: linear-gradient(
+        145deg, #172440, #111b30
+    );
+    border: 1px solid #304465;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+#ai-intelligence > h3 {
+    color: #c4b5fd;
+    font-size: 18px;
+}
+
+#ai-intelligence .analysis-grid {
+    margin-top: 14px;
+}
+
+.focus-metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.focus-metric {
+    background: #0d172c;
+    border: 1px solid #304465;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.focus-metric p {
+    color: #a3b4d2;
+    font-size: 11px;
+}
+
+.focus-metric strong {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DESKTOP COMMAND CENTER
+========================================== */
+
+body[data-display="desktop"] #overview:not([hidden]) {
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+
+    grid-template-areas:
+        "title title title"
+        "subtitle subtitle subtitle"
+        "summary summary summary"
+        "tracking focus analysis"
+        "process process analysis"
+        "population connectivity timeline";
+}
+
+body[data-display="desktop"] #farm-summary {
+    display: grid;
+    grid-template-columns:
+        1.6fr repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body[data-display="desktop"] .hero-card {
+    grid-column: auto;
+    min-height: 120px;
+    padding: 16px;
+}
+
+body[data-display="desktop"] .hero-card h2 {
+    font-size: 42px;
+}
+
+body[data-display="desktop"] .stat-card {
+    min-height: 120px;
+    padding: 16px;
+}
+
+body[data-display="desktop"] .stat-card h3 {
+    font-size: 32px;
+}
+
+body[data-display="desktop"] .crab-visual svg {
+    max-height: 85px;
+}
+
+body[data-display="desktop"] .snapshot {
+    max-width: 100%;
+}
+
+body[data-display="desktop"] #ai-intelligence
+.analysis-grid {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+body[data-display="desktop"] .analysis-card {
+    padding: 12px;
+}
+
+body[data-display="desktop"] .process-list {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+body[data-display="desktop"] .process-main {
+    padding: 15px;
+}
+
+body[data-display="desktop"] .processing-orbit {
+    width: 55px;
+    height: 55px;
+}
+
+/* ==========================================
+   MOBILE MONITORING
+========================================== */
+
+body[data-display="mobile"] .app {
+    max-width: 440px;
+    padding: 12px 12px 105px;
+}
+
+body[data-display="mobile"] #farm-summary {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+body[data-display="mobile"] .hero-card {
+    grid-column: 1 / -1;
+    padding: 18px;
+    min-height: 150px;
+}
+
+body[data-display="mobile"] .stat-card {
+    padding: 12px;
+    min-height: 100px;
+}
+
+body[data-display="mobile"] .stat-card h3 {
+    font-size: 28px;
+}
+
+body[data-display="mobile"] .crab-grid {
+    gap: 5px;
+}
+
+body[data-display="mobile"] .crab-card {
+    padding: 6px;
+}
+
+body[data-display="mobile"] .crab-card h4,
+body[data-display="mobile"] .crab-card p {
+    font-size: 10px;
+}
+
+body[data-display="mobile"] .crab-visual {
+    padding: 3px;
+}
+
+body[data-display="mobile"] .tracking-info {
+    padding: 8px;
+}
+
+body[data-display="mobile"] .tracking-info strong {
+    font-size: 13px;
+}
+
+body[data-display="mobile"] .analysis-card {
+    padding: 12px;
+}
+
+body[data-display="mobile"] .bottom-navigation {
+    max-width: 420px;
+}
+
+body[data-display="mobile"] .nav-item {
+    font-size: 10px;
+    min-height: 52px;
+}
+
+body[data-display="mobile"] .display-tools {
+    width: 100%;
+}
+
+/* ==========================================
+   RASPBERRY PI — ROBOT TERMINAL
+========================================== */
+
+body[data-display="robot"] .app {
+    max-width: 1100px;
+    padding: 10px 12px 95px;
+}
+
+body[data-display="robot"] .app-header {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+body[data-display="robot"] .brand h1 {
+    font-size: 23px;
+}
+
+body[data-display="robot"] #overview:not([hidden]) {
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr);
+
+    grid-template-areas:
+        "title title"
+        "subtitle subtitle"
+        "summary summary"
+        "tracking focus"
+        "process process"
+        "analysis analysis"
+        "population connectivity"
+        "timeline timeline";
+
+    gap: 10px;
+}
+
+body[data-display="robot"] #farm-summary {
+    grid-template-columns:
+        1.3fr repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+body[data-display="robot"] .hero-card {
+    grid-column: auto;
+    padding: 10px;
+    min-height: 85px;
+}
+
+body[data-display="robot"] .hero-card h2 {
+    font-size: 30px;
+}
+
+body[data-display="robot"] .hero-card p {
+    font-size: 10px;
+}
+
+body[data-display="robot"] .stat-card {
+    padding: 10px;
+    min-height: 85px;
+}
+
+body[data-display="robot"] .stat-card h3 {
+    font-size: 24px;
+}
+
+body[data-display="robot"] .stat-card p {
+    font-size: 10px;
+}
+
+body[data-display="robot"] .tracking-panel,
+body[data-display="robot"] #container-focus {
+    padding: 12px;
+}
+
+body[data-display="robot"] .tracking-info {
+    padding: 7px;
+}
+
+body[data-display="robot"] .tracking-info strong {
+    font-size: 14px;
+}
+
+body[data-display="robot"] .crab-grid {
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+body[data-display="robot"] .crab-card {
+    padding: 5px;
+}
+
+body[data-display="robot"] .crab-card h4,
+body[data-display="robot"] .crab-card p {
+    font-size: 10px;
+}
+
+body[data-display="robot"] .crab-visual {
+    padding: 3px;
+    margin: 4px 0;
+}
+
+body[data-display="robot"] .crab-visual svg {
+    max-height: 60px;
+}
+
+body[data-display="robot"] .snapshot {
+    max-width: 280px;
+    margin: 10px auto;
+}
+
+body[data-display="robot"] .process-list {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+body[data-display="robot"] #ai-intelligence
+.analysis-grid {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+body[data-display="robot"] .bottom-navigation {
+    width: calc(100% - 24px);
+    max-width: 1000px;
+    bottom: 8px;
+}
+
+body[data-display="robot"] .nav-item {
+    min-height: 48px;
+}
+
+/* GENERAL COMPACT FINISHING */
+
+body[data-display] .tracking-panel h3 {
+    margin: 10px 0 6px;
+}
+
+body[data-display] .report-row {
+    padding: 9px 0;
+}
+
+body[data-display] .analysis-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+body[data-display] #advanced-inspection {
+    margin: 0;
+}
+
+body[data-display] .timeline-item {
+    padding: 8px 0;
+}
+
+body[data-display] #status-legend {
+    gap: 8px;
+    margin: 10px 0;
+}
+
+/* Small screen protection */
+
+@media (max-width: 700px) {
+
+    body[data-display] #overview:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "subtitle"
+            "summary"
+            "tracking"
+            "focus"
+            "analysis"
+            "process"
+            "population"
+            "connectivity"
+            "timeline";
+    }
+
+    body[data-display] #farm-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-display] .hero-card {
+        grid-column: 1 / -1;
+    }
+
+    body[data-display] #ai-intelligence
+    .analysis-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   SCYVIA X4 — OCEAN FUSION V6
+   Intelligent Command Center
+========================================== */
+
+/* Prevent horizontal overflow */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+}
+
+.app,
+#app-content,
+.page {
+    min-width: 0;
+}
+
+.command-column {
+    display: contents;
+}
+
+/* ==========================================
+   DESKTOP — INDEPENDENT COLUMN SYSTEM
+========================================== */
+
+@media (min-width: 1050px) {
+
+    body[data-display="desktop"] .app {
+        width: 100%;
+        max-width: none;
+        padding: 14px 20px 105px;
+    }
+
+    body[data-display="desktop"] #overview:not([hidden]) {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.15fr)
+            minmax(0, 1fr)
+            minmax(0, 1.1fr);
+
+        grid-template-areas:
+            "title title title"
+            "subtitle subtitle subtitle"
+            "summary summary summary"
+            "left center right";
+
+        gap: 12px;
+        align-items: start;
+    }
+
+    body[data-display="desktop"] .command-column {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    #command-left {
+        grid-area: left;
+    }
+
+    #command-center {
+        grid-area: center;
+    }
+
+    #command-right {
+        grid-area: right;
+    }
+
+    .command-column > * {
+        min-width: 0;
+        width: 100%;
+        margin: 0 !important;
+        overflow-wrap: anywhere;
+    }
+
+    body[data-display="desktop"] .app-header {
+        padding: 12px 18px;
+        margin-bottom: 14px;
+
+        background: linear-gradient(
+            110deg,
+            #162540,
+            #141d36,
+            #24203d
+        );
+    }
+
+    body[data-display="desktop"] .brand h1 {
+        font-size: 26px;
+    }
+
+    body[data-display="desktop"] #overview > h2 {
+        font-size: 25px;
+        line-height: 1.2;
+    }
+
+    body[data-display="desktop"] #overview > p {
+        font-size: 12px;
+    }
+
+    /* TOP STATISTICS */
+
+    body[data-display="desktop"] #farm-summary {
+        grid-template-columns:
+            1.5fr repeat(4, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    body[data-display="desktop"] .hero-card,
+    body[data-display="desktop"] .stat-card {
+        min-height: 115px;
+        padding: 14px;
+        border-radius: 17px;
+    }
+
+    body[data-display="desktop"] .hero-card h2 {
+        font-size: 40px;
+    }
+
+    body[data-display="desktop"] .hero-card br {
+        display: none;
+    }
+
+    body[data-display="desktop"] .hero-card p {
+        font-size: 11px;
+    }
+
+    body[data-display="desktop"] .stat-card h3 {
+        font-size: 32px;
+        margin: 2px 0;
+    }
+
+    /* COMMAND CENTER PANELS */
+
+    body[data-display="desktop"] .command-column > * {
+        padding: 15px;
+        border-radius: 18px;
+
+        background: linear-gradient(
+            145deg,
+            #182641,
+            #111b30
+        );
+
+        border: 1px solid #34476c;
+    }
+
+    body[data-display="desktop"] .command-column h2 {
+        font-size: 18px;
+    }
+
+    /* ARUCO TRACKING */
+
+    body[data-display="desktop"] .tracking-panel h2 {
+        margin-bottom: 12px;
+    }
+
+    body[data-display="desktop"] .crab-grid {
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    body[data-display="desktop"] .crab-card {
+        padding: 7px;
+        border-radius: 12px;
+    }
+
+    body[data-display="desktop"] .crab-card h4,
+    body[data-display="desktop"] .crab-card p {
+        font-size: 11px;
+    }
+
+    body[data-display="desktop"] .crab-visual {
+        padding: 4px;
+        margin: 5px 0;
+    }
+
+    body[data-display="desktop"] .crab-visual svg {
+        max-height: 65px;
+    }
+
+    body[data-display="desktop"] #tracking-status {
+        gap: 6px;
+    }
+
+    body[data-display="desktop"] .tracking-info {
+        padding: 9px;
+    }
+
+    body[data-display="desktop"] .tracking-info strong {
+        font-size: 14px;
+    }
+
+    body[data-display="desktop"] #scan-progress {
+        margin: 12px 0;
+    }
+
+    body[data-display="desktop"] #scan-progress br {
+        display: none;
+    }
+
+    body[data-display="desktop"] #scan-btn,
+    body[data-display="desktop"] #reset-btn {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    /* ACTIVE CONTAINER */
+
+    body[data-display="desktop"] .snapshot {
+        max-width: 100%;
+        margin: 10px auto;
+    }
+
+    body[data-display="desktop"] .snapshot svg,
+    body[data-display="desktop"] .snapshot img {
+        width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+    }
+
+    body[data-display="desktop"] .focus-metrics {
+        gap: 7px;
+        margin-top: 8px;
+    }
+
+    body[data-display="desktop"] .focus-metric {
+        padding: 10px;
+    }
+
+    body[data-display="desktop"] .focus-metric strong {
+        font-size: 19px;
+    }
+
+    /* AI INTELLIGENCE */
+
+    body[data-display="desktop"] #ai-intelligence
+    .analysis-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    body[data-display="desktop"] #ai-intelligence
+    .analysis-card {
+        padding: 12px;
+        min-height: 80px;
+        border-radius: 12px;
+    }
+
+    body[data-display="desktop"] #ai-intelligence
+    .analysis-card h3 {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    body[data-display="desktop"] #ai-intelligence
+    .analysis-card p {
+        font-size: 13px;
+    }
+
+    /* COMPACT INSPECTION PROCESS */
+
+    body[data-display="desktop"] .inspection-header {
+        margin-bottom: 10px;
+        gap: 9px;
+    }
+
+    body[data-display="desktop"] .inspection-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+    }
+
+    body[data-display="desktop"] .inspection-header h3 {
+        font-size: 15px;
+    }
+
+    body[data-display="desktop"] .inspection-waiting {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    body[data-display="desktop"] .process-target {
+        padding: 10px;
+    }
+
+    body[data-display="desktop"] .process-target strong {
+        font-size: 20px;
+    }
+
+    body[data-display="desktop"] .process-main {
+        padding: 12px 5px;
+    }
+
+    body[data-display="desktop"] .process-main h3 {
+        font-size: 16px;
+        margin-top: 8px;
+    }
+
+    body[data-display="desktop"] .processing-orbit {
+        width: 42px;
+        height: 42px;
+    }
+
+    body[data-display="desktop"] .process-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        margin-top: 10px;
+        gap: 5px;
+    }
+
+    body[data-display="desktop"] .process-item {
+        padding: 7px;
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    /* COMPACT SUCCESS MESSAGE */
+
+    body[data-display="desktop"] .inspection-success {
+        display: grid;
+
+        grid-template-columns:
+            40px minmax(0, 1fr);
+
+        column-gap: 10px;
+        padding: 12px;
+        text-align: left;
+        align-items: center;
+        border-radius: 12px;
+    }
+
+    body[data-display="desktop"] .success-symbol {
+        grid-row: 1 / 4;
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        font-size: 21px;
+    }
+
+    body[data-display="desktop"] .inspection-success h3 {
+        font-size: 15px;
+        margin: 0;
+    }
+
+    body[data-display="desktop"] .inspection-success p,
+    body[data-display="desktop"] .inspection-success small {
+        font-size: 11px;
+    }
+
+    /* POPULATION HEALTH */
+
+    body[data-display="desktop"] #population-health
+    > div {
+        gap: 14px !important;
+        margin-top: 12px !important;
+    }
+
+    body[data-display="desktop"] #population-health
+    > div > div:first-child {
+        width: 110px !important;
+        height: 110px !important;
+    }
+
+    body[data-display="desktop"] #population-health
+    > div > div:first-child > div {
+        width: 84px !important;
+        height: 84px !important;
+    }
+
+    /* SYSTEM CONNECTIVITY */
+
+    body[data-display="desktop"] #system-connectivity {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 7px;
+    }
+
+    body[data-display="desktop"] #system-connectivity h2 {
+        grid-column: 1 / -1;
+        margin-bottom: 6px;
+    }
+
+    body[data-display="desktop"] #system-connectivity
+    .report-row {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 4px;
+        padding: 9px;
+
+        background: #0d172c;
+        border: 1px solid #304465;
+        border-radius: 9px;
+    }
+
+    body[data-display="desktop"] #system-connectivity
+    .report-row strong {
+        color: #67e8f9;
+        font-size: 11px;
+    }
+
+    /* INSPECTION TIMELINE */
+
+    body[data-display="desktop"] #inspection-timeline {
+        max-height: 230px;
+        overflow-y: auto;
+    }
+
+    body[data-display="desktop"] .timeline-item {
+        padding: 8px 0;
+        gap: 8px;
+    }
+
+    body[data-display="desktop"] .timeline-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* NAVIGATION */
+
+    body[data-display="desktop"] .bottom-navigation {
+        max-width: 760px;
+        width: calc(100% - 28px);
+        bottom: 10px;
+        padding: 6px;
+    }
+
+    body[data-display="desktop"] .nav-item {
+        min-height: 48px;
+        padding: 7px;
+    }
+}
+
+/* Smaller desktop windows */
+
+@media (max-width: 1049px) {
+
+    body[data-display="desktop"] #overview:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "title"
+            "subtitle"
+            "summary"
+            "tracking"
+            "focus"
+            "analysis"
+            "process"
+            "population"
+            "connectivity"
+            "timeline";
+    }
+
+    body[data-display="desktop"] #farm-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-display="desktop"] .hero-card {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ==========================================
+   SCYVIA X4 V7.1
+   INTELLIGENT ALERT & RESPONSE SYSTEM
+========================================== */
+
+:root {
+    --alert-green: #34d399;
+    --alert-yellow: #facc15;
+    --alert-red: #fb4567;
+    --alert-molting: #e2e8f0;
+}
+
+/* SMART CONTAINER INDICATORS */
+
+.crab-card[data-risk="normal"] {
+    border-color: #34d39980;
+}
+
+.crab-card[data-risk="attention"] {
+    border: 2px solid var(--alert-yellow);
+    background: linear-gradient(
+        145deg, #38311f, #172440
+    );
+    animation: yellowWarning 3s ease-in-out infinite;
+}
+
+.crab-card[data-risk="danger"] {
+    border: 2px solid var(--alert-red);
+    background: linear-gradient(
+        145deg, #482033, #172440
+    );
+    animation: redWarning 1.8s ease-in-out infinite;
+}
+
+.crab-card[data-risk="molting"] {
+    border: 2px solid #ffffff;
+    background: linear-gradient(
+        145deg, #302541, #172440
+    );
+    animation: moltingWarning 3s ease-in-out infinite;
+}
+
+.crab-card.active {
+    outline: 2px solid #67e8f9;
+    outline-offset: 3px;
+}
+
+.crab-risk-label {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 5px 2px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.crab-risk-label.normal {
+    background: #34d399;
+    color: #052e25;
+}
+
+.crab-risk-label.attention {
+    background: #facc15;
+    color: #422006;
+}
+
+.crab-risk-label.danger {
+    background: #fb4567;
+    color: #ffffff;
+}
+
+.crab-risk-label.molting {
+    background: #000000;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+.crab-risk-label.pending {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+/* WARNING ANIMATIONS */
+
+@keyframes yellowWarning {
+    0%, 100% {
+        box-shadow: 0 0 4px #facc1520;
+    }
+
+    50% {
+        box-shadow: 0 0 16px #facc1550;
+    }
+}
+
+@keyframes redWarning {
+    0%, 100% {
+        box-shadow: 0 0 5px #fb456730;
+    }
+
+    50% {
+        box-shadow: 0 0 20px #fb456780;
+    }
+}
+
+@keyframes moltingWarning {
+    0%, 100% {
+        box-shadow: 0 0 4px #ffffff20;
+    }
+
+    50% {
+        box-shadow: 0 0 15px #c4b5fd70;
+    }
+}
+
+/* SMART ALERT STRIP */
+
+#smart-alert-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+    margin-bottom: 14px;
+
+    background: #172440;
+    border: 1px solid #405474;
+    border-radius: 15px;
+}
+
+.alert-strip-title {
+    flex: 1;
+    min-width: 140px;
+}
+
+.alert-strip-title h3 {
+    font-size: 15px;
+}
+
+.alert-strip-title p {
+    font-size: 11px;
+    color: #a3b4d2;
+}
+
+.alert-counter {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    background: #0d172c;
+    border: 1px solid #304465;
+    border-radius: 10px;
+
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.alert-counter strong {
+    font-size: 20px;
+}
+
+.alert-counter.danger {
+    color: #fb7185;
+}
+
+.alert-counter.attention {
+    color: #facc15;
+}
+
+.alert-counter.molting {
+    color: #e2e8f0;
+}
+
+/* ALERT BUTTONS */
+
+.alert-action-btn,
+.alert-secondary-btn {
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.alert-action-btn {
+    background: #5268ff;
+    color: white;
+}
+
+.alert-secondary-btn {
+    background: #233451;
+    color: white;
+    border: 1px solid #405474;
+}
+
+/* EMERGENCY ALERT DIALOG */
+
+#smart-alert-dialog {
+    position: fixed;
+    inset: 0;
+
+    margin: auto;
+    width: calc(100% - 28px);
+    max-width: 540px;
+    max-height: 85dvh;
+
+    overflow-y: auto;
+
+    background: #111b30;
+    color: #ffffff;
+
+    border: 1px solid #5268ff;
+    border-radius: 22px;
+
+    padding: 22px;
+    box-shadow: 0 20px 80px #00000090;
+}
+
+#smart-alert-dialog::backdrop {
+    background: #020617bd;
+    backdrop-filter: blur(5px);
+}
+
+#smart-alert-dialog[data-risk="danger"] {
+    border: 2px solid #fb4567;
+    box-shadow: 0 0 50px #fb456730;
+}
+
+#smart-alert-dialog[data-risk="attention"] {
+    border: 2px solid #facc15;
+}
+
+#smart-alert-dialog[data-risk="molting"] {
+    border: 2px solid #e2e8f0;
+}
+
+.alert-hero {
+    padding: 18px;
+    text-align: center;
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.alert-hero.danger {
+    background: #481c2e;
+    color: #fb7185;
+}
+
+.alert-hero.attention {
+    background: #38301c;
+    color: #facc15;
+}
+
+.alert-hero.molting {
+    background: #2e2545;
+    color: #e2e8f0;
+}
+
+.alert-hero h2 {
+    font-size: 23px;
+}
+
+.alert-hero p {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+/* ALERT DETAILS */
+
+.alert-detail-box {
+    background: #0d172c;
+    border: 1px solid #304465;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.alert-detail-box h4 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #9fb5d7;
+    margin-bottom: 6px;
+}
+
+.alert-dialog-buttons {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.alert-list-item {
+    display: block;
+    width: 100%;
+
+    padding: 13px;
+    margin-top: 10px;
+
+    background: #172440;
+    color: #ffffff;
+
+    border: 1px solid #405474;
+    border-left: 4px solid var(--risk-color);
+    border-radius: 12px;
+
+    text-align: left;
+}
+
+.alert-list-item h3 {
+    color: var(--risk-color);
+    font-size: 15px;
+}
+
+.alert-list-item p {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.alert-record-input {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+
+    margin: 10px 0;
+    padding: 12px;
+
+    background: #0d172c;
+    color: #ffffff;
+    border: 1px solid #405474;
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 14px;
+}
+
+.alert-record-status {
+    color: #67e8f9;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* MOBILE AND TOUCHSCREEN */
+
+@media (max-width: 700px) {
+
+    #smart-alert-dialog {
+        padding: 15px;
+    }
+
+    .alert-counter {
+        flex: 1;
+        padding: 7px;
+        font-size: 10px;
+    }
+
+    .alert-counter strong {
+        font-size: 17px;
+    }
+
+    .crab-risk-label {
+        font-size: 8px;
+    }
+
+    .alert-action-btn,
+    .alert-secondary-btn {
+        min-height: 44px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .crab-card {
+        animation: none !important;
+    }
+}
+
+/* ==========================================
+   SCYVIA X4 V7.2
+   INTELLIGENT ACTION SYSTEM
+========================================== */
+
+.smart-recommendation-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.smart-recommendation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #192b47,
+        #142139
+    );
+
+    border: 1px solid #38547d;
+    border-radius: 12px;
+}
+
+.recommendation-number {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    background: #234264;
+    border: 1px solid #4882ae;
+    border-radius: 8px;
+
+    color: #67e8f9;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.smart-recommendation-item p {
+    color: #e2e8f0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* QUICK CORRECTIVE ACTION */
+
+.quick-action-panel {
+    padding: 15px;
+
+    background: #101c32;
+    border: 1px solid #405474;
+    border-radius: 15px;
+
+    margin: 15px 0;
+}
+
+.quick-action-panel h3 {
+    color: #67e8f9;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.quick-action-description {
+    color: #a3b4d2;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.quick-action-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+    margin-bottom: 8px;
+
+    background: #1c2b46;
+    border: 1px solid #405474;
+    border-radius: 10px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.quick-action-option:hover {
+    border-color: #67e8f9;
+    background: #233b58;
+}
+
+.quick-action-option input {
+    width: 20px;
+    height: 20px;
+
+    accent-color: #34d399;
+    flex-shrink: 0;
+
+    cursor: pointer;
+}
+
+.quick-action-option:has(input:checked) {
+    background: #123a34;
+    border-color: #34d399;
+    color: #a7f3d0;
+}
+
+.quick-action-count {
+    color: #67e8f9;
+    font-size: 12px;
+
+    padding: 10px 0;
+}
+
+.quick-notes-label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.action-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px;
+
+    background: #29271d;
+    border: 1px solid #a68d39;
+    border-radius: 10px;
+
+    color: #fde68a;
+    font-size: 12px;
+}
+
+.action-confirmation input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #34d399;
+}
+
+/* COMPACT ALERT WINDOW */
+
+#smart-alert-dialog {
+    max-width: 620px;
+    max-height: 90dvh;
+    padding: 18px;
+}
+
+#smart-alert-dialog .alert-dialog-buttons {
+    position: sticky;
+    bottom: -18px;
+    background: #111b30;
+    padding: 12px 0;
+    z-index: 5;
+}
+
+#smart-alert-dialog .alert-hero {
+    padding: 12px;
+}
+
+#smart-alert-dialog .alert-hero h2 {
+    font-size: 20px;
+}
+
+/* MOBILE AND TOUCHSCREEN */
+
+@media (max-width: 700px) {
+
+    .quick-action-option {
+        min-height: 46px;
+        font-size: 12px;
+    }
+
+    .smart-recommendation-item {
+        padding: 10px;
+    }
+
+    #smart-alert-dialog {
+        padding: 12px;
+    }
+
+    #smart-alert-dialog .alert-dialog-buttons {
+        bottom: -12px;
+    }
+}

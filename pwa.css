@@ -1,0 +1,50 @@
+#pwa-splash:not([hidden]){position:fixed;inset:0;z-index:99999;background:#141422;color:white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:24px}#pwa-splash img{width:110px;border-radius:24px}#pwa-splash strong{font-size:30px}#pwa-splash span{color:#cfc0ff;font-size:14px}#pwa-tools{margin:12px 0;padding:12px;border:1px solid var(--border,#73738c);border-radius:14px;color:inherit;font-size:13px}#pwa-tools button{margin:6px 8px 0 0;padding:9px 12px;border-radius:9px;cursor:pointer} @media(max-width:600px){html[data-theme] body .app .app-header{padding:12px!important;gap:8px!important} .app-header .brand h1{font-size:clamp(20px,6vw,28px)!important}.app-header .brand p{font-size:10px!important}.bottom-navigation{padding-bottom:max(8px,env(safe-area-inset-bottom))!important} main#app-content{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important} .nav-item{min-width:0;overflow-wrap:anywhere}}
+/* V9.8.1 — keep installation controls outside overview grid. */
+#pwa-tools{margin:0;font-size:14px;overflow-wrap:anywhere} #pwa-tools p{line-height:1.5;margin:8px 0} #pwa-tools button{max-width:100%}
+@media(max-width:600px){
+html[data-theme] body[data-display] .app .app-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px!important;padding:12px!important;margin-bottom:10px!important;}
+.app-header .brand{grid-column:1;grid-row:1;min-width:0}.app-header .brand h1{font-size:clamp(18px,5.8vw,25px)!important;white-space:nowrap}.app-header .brand p{font-size:8px!important;letter-spacing:1px!important}
+.app-header #notification-btn{grid-column:2;grid-row:1;min-width:0;padding:8px!important;font-size:11px!important;gap:4px!important}.app-header #global-settings-button{grid-column:3;grid-row:1;width:40px!important;height:40px!important;min-width:40px!important;margin:0!important}
+.app-header .system-status{grid-column:1/-1;grid-row:2;justify-self:start;font-size:11px!important;padding:5px 10px!important}.app-header .display-tools{display:none!important}
+html[data-theme] .app #smart-alert-strip{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;padding:10px!important}.alert-strip-title{grid-column:1/-1;min-width:0}.alert-counter{min-width:0;justify-content:center;flex-wrap:wrap;gap:4px!important;padding:6px!important;font-size:10px!important}.alert-counter strong{font-size:17px!important}#smart-alert-open{grid-column:1/-1;padding:8px!important}
+html[data-theme] body[data-display] .app{padding:10px 10px calc(100px + env(safe-area-inset-bottom))!important}html[data-theme] .app .bottom-navigation{width:calc(100% - 20px)!important;max-width:420px!important;bottom:max(8px,env(safe-area-inset-bottom))!important;padding:5px!important;gap:3px!important}.bottom-navigation .nav-item{min-height:46px!important;padding:5px 2px!important;font-size:10px!important}.bottom-navigation .nav-item svg{width:20px!important;height:20px!important}
+}
+
+
+/* V9.8.3: compact independent stacks, no forced equal height. */
+@media(min-width:1050px){
+ body[data-display="desktop"] #overview:not([hidden]){align-items:start;grid-template-areas:"title title title" "subtitle subtitle subtitle" "summary summary summary" "left center right";gap:12px;}
+ body[data-display="desktop"] #overview .command-column{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0;}
+ body[data-display="desktop"] #overview .command-column > *{flex:0 0 auto;min-width:0;height:auto;align-self:stretch;margin:0!important;box-sizing:border-box;}
+}
+
+/* V9.8.4 — aligned bento rows; no fixed panel heights. */
+@media(min-width:1050px){
+ body[data-display="desktop"] #overview:not([hidden]){
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.1fr);
+  grid-template-areas:"title title title" "subtitle subtitle subtitle" "summary summary summary" "tracking focus analysis" "population process connectivity" "timeline timeline timeline";
+  grid-template-rows:repeat(6,auto);align-items:stretch;gap:12px;
+ }
+ body[data-display="desktop"] #overview .command-column{display:contents!important;}
+ body[data-display="desktop"] #overview .command-column > *{height:auto!important;min-height:0;align-self:stretch;margin:0!important;min-width:0;box-sizing:border-box;}
+ body[data-display="desktop"] #overview #advanced-inspection{display:flex;flex-direction:column;justify-content:flex-start;}
+ body[data-display="desktop"] #overview #inspection-timeline{max-width:none;}
+ body[data-display="desktop"] #overview :is(.tracking-panel,#container-focus,#ai-intelligence,#population-health,#advanced-inspection,#system-connectivity,#inspection-timeline){width:100%;}
+}
+
+/* V9.8.5 supporting detail cards: natural sizing, no fixed heights */
+html[data-theme] #overview .support-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--border,#81758d);min-width:0;}
+html[data-theme] #overview .support-block h3{font-size:15px;margin:0 0 10px;color:var(--text,#fff);}
+#overview .support-block dl{display:grid;gap:7px;margin:0;}
+#overview .support-block dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;align-items:center;padding:9px 10px;border:1px solid var(--border,#81758d);border-radius:10px;background:rgba(127,127,127,.07);}
+#overview .support-block dt{font-size:12px;color:var(--muted,#ccc);overflow-wrap:anywhere;}
+#overview .support-block dd{margin:0;font-size:13px;font-weight:600;text-align:right;overflow-wrap:anywhere;}
+#overview .support-note{font-size:12px;line-height:1.45;color:var(--muted,#ccc);margin:10px 0 0;}
+
+/* V9.8.6 — compact supporting data, no extra fixed height */
+html[data-theme] #overview .compact-support{margin-top:12px;padding-top:12px;}
+#overview .compact-support dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#overview .compact-support dl>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px;}
+#overview .compact-support dd{text-align:left;line-height:1.35;}
+#overview #ai-intelligence .compact-support dl>div:last-child{grid-column:1/-1;}
+@media(max-width:340px){#overview .compact-support dl{grid-template-columns:1fr;}}

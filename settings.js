@@ -1,54 +1,91 @@
-
-// ============================================
-// SCYVIA X4 V8.1
-// GLOBAL SETTINGS CONTROL CENTER
-// ============================================
+// SCYVIA X4 - Global Settings
+// 7 Languages - 7 Voice Profiles
 
 const SCYVIA_DEFAULT_SETTINGS = {
-
-    appLanguage: "en",
-    voiceLanguage: "en",
+    appLanguage: 'en',
+    voiceLanguage: 'en',
     syncLanguage: true,
-
-    voiceName: "",
+    voiceName: '',
     voiceSpeed: 0.8,
     voiceVolume: 100,
-
     soundAlert: false,
     voiceAlert: false,
     warningAnimation: true,
+    displayMode: 'auto',
+    themePreset: 'brilliant-spectrum',
+    farmName: '',
+    ownerName: ''
+};
 
-    displayMode: "auto",
-    themePreset: "brilliant-spectrum",
-
-    farmName: "",
-    ownerName: ""
-
+const SCYVIA_VOICE_NAMES = {
+    en: 'English Voice',
+    ms: 'Malay Voice',
+    zh: 'Mandarin Voice',
+    hi: 'Hindi Voice',
+    ja: 'Japanese Voice',
+    ko: 'Korean Voice',
+    yue: 'Cantonese Voice'
 };
 
 // ============================================
-// 1. LOAD AND SAVE SETTINGS
+// 1. LANGUAGE RECOVERY
+// ============================================
+
+function normalizeScyviaLanguage(value) {
+    const aliases = {
+        'en-GB': 'en',
+        'en-US': 'en',
+        'ms-MY': 'ms',
+        'zh-CN': 'zh',
+        'hi-IN': 'hi',
+        'ja-JP': 'ja',
+        'ko-KR': 'ko',
+        'zh-HK': 'yue',
+        'yue-HK': 'yue'
+    };
+
+    const key = Object.hasOwn(aliases, value)
+        ? aliases[value]
+        : value;
+
+    return Object.hasOwn(SCYVIA_LANGUAGES, key)
+        ? key
+        : 'en';
+}
+
+function normalizeScyviaSettings(value) {
+    const s = {
+        ...SCYVIA_DEFAULT_SETTINGS,
+        ...value
+    };
+
+    s.appLanguage =
+        normalizeScyviaLanguage(s.appLanguage);
+
+    s.voiceLanguage =
+        normalizeScyviaLanguage(s.voiceLanguage);
+
+    if (s.syncLanguage) {
+        s.voiceLanguage = s.appLanguage;
+    }
+
+    return s;
+}
+
+// ============================================
+// 2. LOAD AND SAVE SETTINGS
 // ============================================
 
 function loadScyviaSettings() {
-
     try {
-
-        const saved = JSON.parse(
-            localStorage.getItem(
-                "scyviaGlobalSettings"
-            ) || "{}"
+        return normalizeScyviaSettings(
+            JSON.parse(
+                localStorage.getItem(
+                    'scyviaGlobalSettings'
+                ) || '{}'
+            )
         );
-
-        return {
-
-            ...SCYVIA_DEFAULT_SETTINGS,
-            ...saved
-
-        };
-
     } catch (error) {
-
         return {
             ...SCYVIA_DEFAULT_SETTINGS
         };
@@ -62,20 +99,17 @@ let settingsDraft = {
 };
 
 function saveScyviaSettings() {
-
     try {
-
         localStorage.setItem(
-            "scyviaGlobalSettings",
+            'scyviaGlobalSettings',
             JSON.stringify(scyviaSettings)
         );
 
         return true;
 
     } catch (error) {
-
         console.warn(
-            "Settings storage unavailable.",
+            'Settings storage unavailable.',
             error
         );
 
@@ -84,11 +118,10 @@ function saveScyviaSettings() {
 }
 
 // ============================================
-// 2. TRANSLATION HELPER
+// 3. TRANSLATION HELPERS
 // ============================================
 
 function settingsText(key) {
-
     return scyviaTranslate(
         key,
         settingsDraft.appLanguage
@@ -96,7 +129,6 @@ function settingsText(key) {
 }
 
 function currentAppText(key) {
-
     return scyviaTranslate(
         key,
         scyviaSettings.appLanguage
@@ -104,113 +136,80 @@ function currentAppText(key) {
 }
 
 function settingsEscape(value) {
-
-    return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
-// ============================================
-// 3. LANGUAGE OPTIONS
-// ============================================
-
 function getLanguageOptions(selected) {
+    const active =
+        normalizeScyviaLanguage(selected);
 
     return Object.entries(
         SCYVIA_LANGUAGES
-    ).map(([key, language]) => `
+    ).map(([key, l]) => `
 
         <option
             value="${key}"
-            ${selected === key ? "selected" : ""}
+            ${active === key ? 'selected' : ''}
         >
-
-            ${language.flag}
-            ${language.name}
-
+            ${l.flag} ${settingsEscape(l.name)}
         </option>
 
-    `).join("");
+    `).join('');
 }
 
 // ============================================
-// 4. MULTILINGUAL VOICE ENGINE
+// 4. ONE LANGUAGE - ONE VOICE
 // ============================================
 
 function getAvailableScyviaVoices(language) {
 
-    if (!("speechSynthesis" in window)) {
-
+    if (!('speechSynthesis' in window)) {
         return [];
     }
 
-    const locale =
-        SCYVIA_LANGUAGES[language]?.locale ||
-        "en-GB";
+    const key =
+        normalizeScyviaLanguage(language);
 
-    const prefix =
-        locale.split("-")[0].toLowerCase();
+    const locale = key === 'ms'
+        ? 'id-ID'
+        : SCYVIA_LANGUAGES[key].locale;
 
-    return window.speechSynthesis
-        .getVoices()
-        .filter(voice =>
-
-            voice.lang
-                .toLowerCase()
-                .split("-")[0] === prefix
-
+    const voices =
+        window.speechSynthesis.getVoices()
+        .filter(v =>
+            v.lang.toLowerCase() ===
+            locale.toLowerCase()
         );
+
+    const selected =
+        voices.find(v => /Google/i.test(v.name))
+        || voices[0];
+
+    return selected ? [selected] : [];
 }
 
 function getBestScyviaVoice(
     language,
     preferredName
 ) {
+    return getAvailableScyviaVoices(language)[0]
+        || null;
+}
 
-    const voices =
-        getAvailableScyviaVoices(language);
+function stopScyviaVoice() {
 
-    const locale =
-        SCYVIA_LANGUAGES[language]?.locale;
-
-    return (
-
-        voices.find(voice =>
-            voice.voiceURI === preferredName
-        ) ||
-
-        voices.find(voice =>
-
-            voice.lang.toLowerCase() ===
-            locale?.toLowerCase() &&
-
-            /Natural|Neural|Premium|Enhanced/i
-                .test(voice.name)
-        ) ||
-
-        voices.find(voice =>
-
-            /Natural|Neural|Premium|Enhanced/i
-                .test(voice.name)
-        ) ||
-
-        voices.find(voice =>
-
-            voice.lang.toLowerCase() ===
-            locale?.toLowerCase()
-        ) ||
-
-        voices[0] ||
-
-        null
-    );
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
 }
 
 // ============================================
-// 5. SPEAK IN SELECTED LANGUAGE
+// 5. MULTILINGUAL VOICE ALERT
 // ============================================
 
 function speakGlobalScyviaNative(
@@ -219,42 +218,26 @@ function speakGlobalScyviaNative(
     preferences = scyviaSettings
 ) {
 
-    if (!("speechSynthesis" in window)) {
-
-        return false;
-    }
-
     const language =
-        preferences.voiceLanguage;
-
-    const voice = getBestScyviaVoice(
-        language,
-        preferences.voiceName
-    );
-
-    if (!voice) {
-
-        console.warn(
-            "No compatible voice:",
-            language
+        normalizeScyviaLanguage(
+            preferences.voiceLanguage
         );
 
-        return false;
-    }
+    const voice =
+        getBestScyviaVoice(language);
 
-    const message = scyviaVoiceMessage(
-
-        type,
-        containerID,
-        language
-
-    );
+    if (!voice) return false;
 
     const speech =
-        new SpeechSynthesisUtterance(message);
+        new SpeechSynthesisUtterance(
+            scyviaVoiceMessage(
+                type,
+                containerID,
+                language
+            )
+        );
 
     speech.voice = voice;
-
     speech.lang = voice.lang;
 
     speech.rate =
@@ -265,37 +248,52 @@ function speakGlobalScyviaNative(
     speech.volume =
         Number(preferences.voiceVolume) / 100;
 
-    window.speechSynthesis.cancel();
+    speech.onerror = e =>
+        console.warn(
+            'Voice playback failed:',
+            e.error
+        );
+
+    stopScyviaVoice();
 
     window.speechSynthesis.speak(speech);
 
     return true;
 }
 
+function speakGlobalScyvia(
+    type,
+    id,
+    prefs = scyviaSettings
+) {
+    return speakGlobalScyviaNative(
+        type,
+        id,
+        prefs
+    );
+}
+
 // ============================================
-// 6. SETTINGS WINDOW
+// 6. OPEN SETTINGS WINDOW
 // ============================================
 
 function openGlobalSettings() {
 
-    settingsDraft = {
-
-        ...scyviaSettings
-
-    };
+    settingsDraft =
+        normalizeScyviaSettings(scyviaSettings);
 
     let dialog =
         document.getElementById(
-            "global-settings-dialog"
+            'global-settings-dialog'
         );
 
     if (!dialog) {
 
         dialog =
-            document.createElement("dialog");
+            document.createElement('dialog');
 
         dialog.id =
-            "global-settings-dialog";
+            'global-settings-dialog';
 
         document.body.appendChild(dialog);
     }
@@ -303,14 +301,9 @@ function openGlobalSettings() {
     renderGlobalSettings();
 
     if (!dialog.open) {
-
         dialog.showModal();
     }
 }
-
-// ============================================
-// 7. SETTINGS COMPONENTS
-// ============================================
 
 function settingsToggle(key, label) {
 
@@ -318,16 +311,13 @@ function settingsToggle(key, label) {
 
         <label class="global-setting-row">
 
-            <span>
-                ${settingsText(label)}
-            </span>
+            <span>${settingsText(label)}</span>
 
             <input
                 type="checkbox"
                 class="global-switch"
                 data-setting="${key}"
-                ${settingsDraft[key]
-                    ? "checked" : ""}
+                ${settingsDraft[key] ? 'checked' : ''}
             >
 
         </label>
@@ -336,22 +326,242 @@ function settingsToggle(key, label) {
 }
 
 // ============================================
-// 8. RENDER SETTINGS CONTROL CENTER
+// 7. FIVE PREMIUM THEMES
 // ============================================
 
-const SCYVIA_THEMES = [{"id": "brilliant-spectrum", "name": "Brilliant Spectrum", "colors": ["#141422", "#242438", "#2056ed", "#6038de", "#a72bb7", "#bda2ff"]}, {"id": "dark-tropic-glow", "name": "Dark Tropic Glow", "colors": ["#0b1c25", "#17333d", "#087f83", "#1260a8", "#5444b5", "#68e5dd"]}, {"id": "emerald-social", "name": "Emerald Social", "colors": ["#10241f", "#203c32", "#087950", "#14946f", "#278b99", "#a6f18c"]}, {"id": "aurora-candy", "name": "Aurora Candy", "colors": ["#20162f", "#352747", "#6136c9", "#ac3d9d", "#d65f84", "#f4b9fa"]}, {"id": "sunset-coral-luxe", "name": "Sunset Coral Luxe", "colors": ["#25191f", "#402b37", "#a83d60", "#d05b46", "#b85586", "#ffd19b"]}];
-function scyviaTheme(id){return SCYVIA_THEMES.find(t=>t.id===id)||SCYVIA_THEMES[0];}
-function applyScyviaTheme(id){const t=scyviaTheme(id);document.documentElement.dataset.theme=t.id;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t.colors[0]);}
-function themeChooser(){const labels={en:['App theme','Choose a theme · Save to keep'], 'ms-MY':['Tema aplikasi','Pilih tema · Simpan untuk kekalkan'],th:['ธีมแอป','เลือกธีม · บันทึก'], 'zh-CN':['应用主题','选择主题 · 保存'], 'id-ID':['Tema aplikasi','Pilih tema · Simpan'],hi:['ऐप थीम','थीम चुनें · सहेजें']};const l=labels[settingsDraft.appLanguage]||labels.en;return `<div class="theme-chooser"><strong>${l[0]}</strong><p>${l[1]}</p><div class="theme-options" role="group" aria-label="${l[0]}">${SCYVIA_THEMES.map(t=>`<button type="button" class="theme-choice" data-theme-choice="${t.id}" aria-pressed="${scyviaTheme(settingsDraft.themePreset).id===t.id}" style="--preview-bg:${t.colors[0]};--preview-panel:${t.colors[1]};--preview-gradient:linear-gradient(120deg,${t.colors.slice(2,5).join(',')})"><span class="theme-mini"><i></i><i></i><i></i></span><span class="theme-choice-name">${t.name}</span><span class="theme-swatches">${t.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('')}</div></div>`;}
+const SCYVIA_THEMES = [
+
+    {
+        id: 'brilliant-spectrum',
+        name: 'Brilliant Spectrum',
+        colors: [
+            '#141422',
+            '#242438',
+            '#2056ed',
+            '#6038de',
+            '#a72bb7',
+            '#bda2ff'
+        ]
+    },
+
+    {
+        id: 'dark-tropic-glow',
+        name: 'Dark Tropic Glow',
+        colors: [
+            '#0b1c25',
+            '#17333d',
+            '#087f83',
+            '#1260a8',
+            '#5444b5',
+            '#68e5dd'
+        ]
+    },
+
+    {
+        id: 'emerald-social',
+        name: 'Emerald Social',
+        colors: [
+            '#10241f',
+            '#203c32',
+            '#087950',
+            '#14946f',
+            '#278b99',
+            '#a6f18c'
+        ]
+    },
+
+    {
+        id: 'aurora-candy',
+        name: 'Aurora Candy',
+        colors: [
+            '#20162f',
+            '#352747',
+            '#6136c9',
+            '#ac3d9d',
+            '#d65f84',
+            '#f4b9fa'
+        ]
+    },
+
+    {
+        id: 'sunset-coral-luxe',
+        name: 'Sunset Coral Luxe',
+        colors: [
+            '#25191f',
+            '#402b37',
+            '#a83d60',
+            '#d05b46',
+            '#b85586',
+            '#ffd19b'
+        ]
+    }
+
+];
+
+function scyviaTheme(id) {
+    return SCYVIA_THEMES.find(
+        t => t.id === id
+    ) || SCYVIA_THEMES[0];
+}
+
+function applyScyviaTheme(id) {
+
+    const t = scyviaTheme(id);
+
+    document.documentElement.dataset.theme =
+        t.id;
+
+    document.querySelector(
+        'meta[name="theme-color"]'
+    )?.setAttribute(
+        'content',
+        t.colors[0]
+    );
+}
+
+function themeChooser() {
+
+    const labels = {
+        en: [
+            'App theme',
+            'Choose a theme · Save to keep'
+        ],
+        ms: [
+            'Tema aplikasi',
+            'Pilih tema · Simpan untuk kekalkan'
+        ],
+        zh: [
+            '应用主题',
+            '选择主题 · 保存'
+        ],
+        hi: [
+            'ऐप थीम',
+            'थीम चुनें · सहेजें'
+        ],
+        ja: [
+            'アプリテーマ',
+            'テーマを選択 · 保存'
+        ],
+        ko: [
+            '앱 테마',
+            '테마 선택 · 저장'
+        ],
+        yue: [
+            '應用程式主題',
+            '揀選主題 · 儲存'
+        ]
+    };
+
+    const l =
+        labels[settingsDraft.appLanguage]
+        || labels.en;
+
+    return `
+
+        <div class="theme-chooser">
+
+            <strong>${l[0]}</strong>
+
+            <p>${l[1]}</p>
+
+            <div
+                class="theme-options"
+                role="group"
+                aria-label="${l[0]}"
+            >
+
+                ${SCYVIA_THEMES.map(t => `
+
+                    <button
+                        type="button"
+                        class="theme-choice"
+                        data-theme-choice="${t.id}"
+                        aria-pressed="${scyviaTheme(settingsDraft.themePreset).id === t.id}"
+                        style="
+                            --preview-bg:${t.colors[0]};
+                            --preview-panel:${t.colors[1]};
+                            --preview-gradient:linear-gradient(
+                                120deg,
+                                ${t.colors.slice(2,5).join(',')}
+                            )
+                        "
+                    >
+
+                        <span class="theme-mini">
+                            <i></i><i></i><i></i>
+                        </span>
+
+                        <span class="theme-choice-name">
+                            ${t.name}
+                        </span>
+
+                        <span class="theme-swatches">
+
+                            ${t.colors.map(c => `
+                                <i style="background:${c}"></i>
+                            `).join('')}
+
+                        </span>
+
+                    </button>
+
+                `).join('')}
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+// ============================================
+// 8. GLOBAL SETTINGS CONTROL CENTER
+// ============================================
 
 function renderGlobalSettings() {
 
     const dialog =
         document.getElementById(
-            "global-settings-dialog"
+            'global-settings-dialog'
         );
 
     if (!dialog) return;
+
+    settingsDraft =
+        normalizeScyviaSettings(settingsDraft);
+
+    const t = settingsText;
+
+    const pwaLabels = {
+        en: [
+            'App & Installation',
+            'Install app'
+        ],
+        ms: [
+            'Aplikasi & Pemasangan',
+            'Pasang aplikasi'
+        ],
+        zh: [
+            '应用与安装',
+            '安装应用'
+        ],
+        hi: [
+            'ऐप और स्थापना',
+            'ऐप इंस्टॉल करें'
+        ],
+        ja: [
+            'アプリとインストール',
+            'アプリをインストール'
+        ],
+        ko: [
+            '앱 및 설치',
+            '앱 설치'
+        ],
+        yue: [
+            '應用程式同安裝',
+            '安裝應用程式'
+        ]
+    }[settingsDraft.appLanguage];
 
     dialog.innerHTML = `
 
@@ -363,12 +573,10 @@ function renderGlobalSettings() {
 
             <div>
 
-                <h2>
-                    ${settingsText("settings")}
-                </h2>
+                <h2>${t('settings')}</h2>
 
                 <p>
-                    SCYVIA X4 V9.8.1
+                    SCYVIA X4 V9.9.4
                     · Global Control Center
                 </p>
 
@@ -386,16 +594,9 @@ function renderGlobalSettings() {
 
             <section class="global-settings-card">
 
-                <h3>
+                <h3>🌐 ${t('languageRegion')}</h3>
 
-                    🌐
-                    ${settingsText("languageRegion")}
-
-                </h3>
-
-                <label>
-                    ${settingsText("appLanguage")}
-                </label>
+                <label>${t('appLanguage')}</label>
 
                 <select id="global-app-language">
 
@@ -406,18 +607,16 @@ function renderGlobalSettings() {
                 </select>
 
                 ${settingsToggle(
-                    "syncLanguage",
-                    "syncLanguage"
+                    'syncLanguage',
+                    'syncLanguage'
                 )}
 
-                <label>
-                    ${settingsText("voiceLanguage")}
-                </label>
+                <label>${t('voiceLanguage')}</label>
 
                 <select
                     id="global-voice-language"
                     ${settingsDraft.syncLanguage
-                        ? "disabled" : ""}
+                        ? 'disabled' : ''}
                 >
 
                     ${getLanguageOptions(
@@ -432,20 +631,20 @@ function renderGlobalSettings() {
 
                     <strong>
 
-                        ${SCYVIA_LANGUAGES[
-                            settingsDraft.appLanguage
-                        ].name}
+                        ${settingsEscape(
+                            SCYVIA_LANGUAGES[
+                                settingsDraft.appLanguage
+                            ].name
+                        )}
 
                     </strong>
 
                     <p>
-
-                        ${settingsText("overview")}
+                        ${t('overview')}
                         ·
-                        ${settingsText("health")}
+                        ${t('health')}
                         ·
-                        ${settingsText("feeding")}
-
+                        ${t('feeding')}
                     </p>
 
                 </div>
@@ -456,34 +655,24 @@ function renderGlobalSettings() {
 
             <section class="global-settings-card">
 
-                <h3>
+                <h3>🔊 ${t('voiceAudio')}</h3>
 
-                    🔊
-                    ${settingsText("voiceAudio")}
-
-                </h3>
-
-                <label>
-                    ${settingsText("selectVoice")}
-                </label>
+                <label>${t('selectVoice')}</label>
 
                 <select id="global-voice-name">
                 </select>
 
-                <p id="voice-availability"
-                    class="settings-voice-status">
-                </p>
+                <p
+                    id="voice-availability"
+                    class="settings-voice-status"
+                ></p>
 
                 <div class="setting-range-header">
 
-                    <label>
-                        ${settingsText("voiceSpeed")}
-                    </label>
+                    <label>${t('voiceSpeed')}</label>
 
                     <strong id="global-speed-value">
-
                         ${settingsDraft.voiceSpeed}x
-
                     </strong>
 
                 </div>
@@ -499,14 +688,10 @@ function renderGlobalSettings() {
 
                 <div class="setting-range-header">
 
-                    <label>
-                        ${settingsText("voiceVolume")}
-                    </label>
+                    <label>${t('voiceVolume')}</label>
 
                     <strong id="global-volume-value">
-
                         ${settingsDraft.voiceVolume}%
-
                     </strong>
 
                 </div>
@@ -524,9 +709,7 @@ function renderGlobalSettings() {
                     id="global-test-voice"
                     class="settings-primary-btn"
                 >
-
-                    ▶ ${settingsText("testVoice")}
-
+                    ▶ ${t('testVoice')}
                 </button>
 
                 <div class="settings-test-grid">
@@ -535,27 +718,21 @@ function renderGlobalSettings() {
                         class="settings-test-yellow"
                         data-test-alert="attention"
                     >
-
-                        ${settingsText("attention")}
-
+                        ${t('attention')}
                     </button>
 
                     <button
                         class="settings-test-red"
                         data-test-alert="danger"
                     >
-
-                        ${settingsText("highRisk")}
-
+                        ${t('highRisk')}
                     </button>
 
                     <button
                         class="settings-test-molting"
                         data-test-alert="molting"
                     >
-
-                        ${settingsText("molting")}
-
+                        ${t('molting')}
                     </button>
 
                 </div>
@@ -566,79 +743,61 @@ function renderGlobalSettings() {
 
             <section class="global-settings-card">
 
-                <h3>
-
-                    🔔
-                    ${settingsText("notifications")}
-
-                </h3>
+                <h3>🔔 ${t('notifications')}</h3>
 
                 ${settingsToggle(
-                    "soundAlert",
-                    "soundAlert"
+                    'soundAlert',
+                    'soundAlert'
                 )}
 
                 ${settingsToggle(
-                    "voiceAlert",
-                    "voiceAlert"
+                    'voiceAlert',
+                    'voiceAlert'
                 )}
 
                 ${settingsToggle(
-                    "warningAnimation",
-                    "warningAnimation"
+                    'warningAnimation',
+                    'warningAnimation'
                 )}
 
                 <div class="settings-info">
 
-                    ${settingsText("highRisk")}
-                    &
-                    ${settingsText("molting")}
-                    — Automatic Pop-up Enabled
+                    ${t('highRisk')}
+                    &amp;
+                    ${t('molting')}
+                    —
+                    ${t('automaticPopup')}
 
                 </div>
 
             </section>
 
-            <!-- DISPLAY -->
+            <!-- DISPLAY AND APPEARANCE -->
 
             <section class="global-settings-card">
 
-                <h3>
+                <h3>🖥️ ${t('displayAppearance')}</h3>
 
-                    🖥️
-                    ${settingsText(
-                        "displayAppearance"
-                    )}
-
-                </h3>
-
-                <label>
-                    ${settingsText("displayMode")}
-                </label>
+                <label>${t('displayMode')}</label>
 
                 <select id="global-display-mode">
 
                     ${[
-                        ["auto", "automatic"],
-                        ["desktop", "desktop"],
-                        ["mobile", "mobile"],
-                        ["robot", "robot"]
-                    ].map(([value, key]) => `
+                        ['auto', 'automatic'],
+                        ['desktop', 'desktop'],
+                        ['mobile', 'mobile'],
+                        ['robot', 'robot']
+                    ].map(([v, k]) => `
 
                         <option
-                            value="${value}"
-                            ${
-                                settingsDraft.displayMode
-                                === value
-                                ? "selected" : ""
-                            }
+                            value="${v}"
+                            ${settingsDraft.displayMode === v
+                                ? 'selected' : ''}
                         >
-
-                            ${settingsText(key)}
-
+                            ${t(k)}
                         </option>
 
-                    `).join("")}
+                    `).join('')}
 
                 </select>
 
@@ -646,26 +805,40 @@ function renderGlobalSettings() {
 
             </section>
 
-            <section class="global-settings-card" id="pwa-tools" data-no-translate>
-                <h3>${settingsDraft.appLanguage === 'ms-MY' ? '📲 Aplikasi & Pemasangan' : '📲 App & Installation'}</h3>
-                <p id="pwa-state" role="status"></p>
-                <button type="button" id="pwa-install" class="settings-primary-btn">${settingsDraft.appLanguage === 'ms-MY' ? 'Pasang aplikasi' : 'Install app'}</button>
+            <!-- PWA INSTALLATION -->
+
+            <section
+                class="global-settings-card"
+                id="pwa-tools"
+                data-no-translate
+            >
+
+                <h3>📲 ${pwaLabels[0]}</h3>
+
+                <p
+                    id="pwa-state"
+                    role="status"
+                ></p>
+
+                <button
+                    type="button"
+                    id="pwa-install"
+                    class="settings-primary-btn"
+                >
+                    ${pwaLabels[1]}
+                </button>
+
                 <p id="pwa-help" hidden></p>
+
             </section>
+
             <!-- FARM PROFILE -->
 
             <section class="global-settings-card">
 
-                <h3>
+                <h3>🦀 ${t('farmSettings')}</h3>
 
-                    🦀
-                    ${settingsText("farmSettings")}
-
-                </h3>
-
-                <label>
-                    ${settingsText("farmName")}
-                </label>
+                <label>${t('farmName')}</label>
 
                 <input
                     type="text"
@@ -676,9 +849,7 @@ function renderGlobalSettings() {
                     )}"
                 >
 
-                <label>
-                    ${settingsText("ownerName")}
-                </label>
+                <label>${t('ownerName')}</label>
 
                 <input
                     type="text"
@@ -695,62 +866,39 @@ function renderGlobalSettings() {
 
             <section class="global-settings-card">
 
-                <h3>
-
-                    💾
-                    ${settingsText("dataSystem")}
-
-                </h3>
+                <h3>💾 ${t('dataSystem')}</h3>
 
                 <div class="global-system-row">
-
                     <span>Version</span>
-
-                    <strong>9.8.1</strong>
-
+                    <strong>9.9.4</strong>
                 </div>
 
                 <div class="global-system-row">
-
                     <span>Operating Mode</span>
-
-                    <strong>
-
-                        ${settingsText("simulation")}
-
-                    </strong>
-
+                    <strong>${t('simulation')}</strong>
                 </div>
 
                 <div class="global-system-row">
-
                     <span>Gemini AI</span>
-
-                    <strong>
-
-                        ${settingsText("notConnected")}
-
-                    </strong>
-
+                    <strong>${t('notConnected')}</strong>
                 </div>
 
                 <div class="global-system-row">
-
                     <span>Cloud Database</span>
-
-                    <strong>
-
-                        ${settingsText("notConnected")}
-
-                    </strong>
-
+                    <strong>${t('notConnected')}</strong>
                 </div>
 
                 <div class="global-system-row">
 
                     <span>Supported Languages</span>
 
-                    <strong>6</strong>
+                    <strong>
+
+                        ${Object.keys(
+                            SCYVIA_LANGUAGES
+                        ).length}
+
+                    </strong>
 
                 </div>
 
@@ -769,23 +917,18 @@ function renderGlobalSettings() {
                 id="restore-global-settings"
                 class="settings-secondary-btn"
             >
-
-                ↻
-                ${settingsText("restoreDefault")}
-
+                ↻ ${t('restoreDefault')}
             </button>
 
             <button
                 id="save-global-settings"
                 class="settings-primary-btn"
             >
-
-                ✓
-                ${settingsText("saveSettings")}
-
+                ✓ ${t('saveSettings')}
             </button>
 
         </footer>
+
     `;
 
     setupGlobalSettingsEvents();
@@ -794,82 +937,55 @@ function renderGlobalSettings() {
 }
 
 // ============================================
-// 9. UPDATE AVAILABLE VOICES
+// 9. AUTOMATIC SINGLE VOICE SELECTION
 // ============================================
 
 function updateGlobalVoiceOptionsNative() {
 
     const selector =
         document.getElementById(
-            "global-voice-name"
+            'global-voice-name'
         );
 
     const status =
         document.getElementById(
-            "voice-availability"
+            'voice-availability'
         );
 
     if (!selector || !status) return;
 
-    const voices =
-        getAvailableScyviaVoices(
+    const language =
+        normalizeScyviaLanguage(
             settingsDraft.voiceLanguage
         );
 
-    selector.innerHTML = "";
+    const voice =
+        getBestScyviaVoice(language);
 
-    if (!voices.length) {
+    const option =
+        document.createElement('option');
 
-        const option =
-            document.createElement("option");
+    option.textContent =
+        SCYVIA_VOICE_NAMES[language];
 
-        option.textContent =
-            "Compatible voice unavailable";
+    option.value =
+        voice ? voice.voiceURI : '';
 
-        selector.appendChild(option);
+    selector.replaceChildren(option);
 
-        selector.disabled = true;
+    selector.disabled = !voice;
 
-        status.textContent =
-            "No matching voice installed on this device.";
+    settingsDraft.voiceName = option.value;
 
-        return;
-    }
+    status.textContent = voice
 
-    selector.disabled = false;
+        ? '1 compatible voice(s) available.'
 
-    voices.forEach(voice => {
+        : 'No matching voice installed on this device.';
+}
 
-        const option =
-            document.createElement("option");
-
-        option.value = voice.voiceURI;
-
-        option.textContent =
-            voice.name +
-            " (" + voice.lang + ")";
-
-        selector.appendChild(option);
-    });
-
-    const best = getBestScyviaVoice(
-
-        settingsDraft.voiceLanguage,
-        settingsDraft.voiceName
-
-    );
-
-    if (best) {
-
-        settingsDraft.voiceName =
-            best.voiceURI;
-
-        selector.value = best.voiceURI;
-    }
-
-    status.textContent =
-        voices.length +
-        " compatible voice(s) available.";
+function updateGlobalVoiceOptions() {
+    updateGlobalVoiceOptionsNative();
 }
 
 // ============================================
@@ -878,124 +994,144 @@ function updateGlobalVoiceOptionsNative() {
 
 function setupGlobalSettingsEvents() {
 
-    const dialog =
-        document.getElementById(
-            "global-settings-dialog"
-        );
-
     const find = id =>
         document.getElementById(id);
 
-    find("close-global-settings")
-        .onclick = () => dialog.close();
+    const dialog =
+        find('global-settings-dialog');
 
-    find("global-app-language")
-        .onchange = event => {
+    find('close-global-settings').onclick =
+        () => dialog.close();
 
-            settingsDraft.appLanguage =
-                event.target.value;
+    // Application language
 
-            if (settingsDraft.syncLanguage) {
+    find('global-app-language').onchange = e => {
 
-                settingsDraft.voiceLanguage =
-                    event.target.value;
+        settingsDraft.appLanguage =
+            normalizeScyviaLanguage(
+                e.target.value
+            );
 
-                settingsDraft.voiceName = "";
-            }
-
-            renderGlobalSettings();
-        };
-
-    find("global-voice-language")
-        .onchange = event => {
+        if (settingsDraft.syncLanguage) {
 
             settingsDraft.voiceLanguage =
-                event.target.value;
+                settingsDraft.appLanguage;
 
-            settingsDraft.voiceName = "";
+            settingsDraft.voiceName = '';
+        }
 
-            updateGlobalVoiceOptions();
+        renderGlobalSettings();
+    };
+
+    // Voice language
+
+    find('global-voice-language').onchange = e => {
+
+        settingsDraft.voiceLanguage =
+            normalizeScyviaLanguage(
+                e.target.value
+            );
+
+        settingsDraft.voiceName = '';
+
+        updateGlobalVoiceOptions();
+    };
+
+    find('global-voice-name').onchange = e =>
+        settingsDraft.voiceName = e.target.value;
+
+    // Voice speed
+
+    find('global-voice-speed').oninput = e => {
+
+        settingsDraft.voiceSpeed =
+            Number(e.target.value);
+
+        find('global-speed-value').textContent =
+            settingsDraft.voiceSpeed + 'x';
+    };
+
+    // Voice volume
+
+    find('global-voice-volume').oninput = e => {
+
+        settingsDraft.voiceVolume =
+            Number(e.target.value);
+
+        find('global-volume-value').textContent =
+            settingsDraft.voiceVolume + '%';
+    };
+
+    // Toggle switches
+
+    dialog.querySelectorAll(
+        '[data-setting]'
+    ).forEach(input => {
+
+        input.onchange = e => {
+
+            const key =
+                e.target.dataset.setting;
+
+            settingsDraft[key] =
+                e.target.checked;
+
+            if (key === 'syncLanguage') {
+
+                renderGlobalSettings();
+            }
         };
-
-    find("global-voice-name")
-        .onchange = event => {
-
-            settingsDraft.voiceName =
-                event.target.value;
-        };
-
-    find("global-voice-speed")
-        .oninput = event => {
-
-            settingsDraft.voiceSpeed =
-                Number(event.target.value);
-
-            find("global-speed-value")
-                .textContent =
-                settingsDraft.voiceSpeed + "x";
-        };
-
-    find("global-voice-volume")
-        .oninput = event => {
-
-            settingsDraft.voiceVolume =
-                Number(event.target.value);
-
-            find("global-volume-value")
-                .textContent =
-                settingsDraft.voiceVolume + "%";
-        };
-
-    dialog.querySelectorAll("[data-setting]")
-        .forEach(input => {
-
-            input.onchange = event => {
-
-                const key =
-                    event.target.dataset.setting;
-
-                settingsDraft[key] =
-                    event.target.checked;
-
-                if (key === "syncLanguage") {
-
-                    if (settingsDraft.syncLanguage) {
-
-                        settingsDraft.voiceLanguage =
-                            settingsDraft.appLanguage;
-
-                        settingsDraft.voiceName = "";
-                    }
-
-                    renderGlobalSettings();
-                }
-            };
-        });
-
-    dialog.querySelectorAll('[data-theme-choice]').forEach(button=>{
-        button.onclick=()=>{settingsDraft.themePreset=button.dataset.themeChoice;applyScyviaTheme(settingsDraft.themePreset);dialog.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));};
     });
-    dialog.onclose=()=>applyScyviaTheme(scyviaSettings.themePreset);
-    find("global-display-mode")
-        .onchange = event => {
 
-            settingsDraft.displayMode =
-                event.target.value;
+    // Premium theme selection
+
+    dialog.querySelectorAll(
+        '[data-theme-choice]'
+    ).forEach(button => {
+
+        button.onclick = () => {
+
+            settingsDraft.themePreset =
+                button.dataset.themeChoice;
+
+            applyScyviaTheme(
+                settingsDraft.themePreset
+            );
+
+            dialog.querySelectorAll(
+                '[data-theme-choice]'
+            ).forEach(b =>
+
+                b.setAttribute(
+                    'aria-pressed',
+                    String(b === button)
+                )
+            );
         };
+    });
 
-    find("global-farm-name")
-        .oninput = event => {
+    dialog.onclose = () =>
+        applyScyviaTheme(
+            scyviaSettings.themePreset
+        );
 
-            settingsDraft.farmName =
-                event.target.value;
-        };
+    // Display mode
 
-    find("global-owner-name")
-        .oninput = event => {
+    find('global-display-mode').onchange = e =>
+        settingsDraft.displayMode =
+            e.target.value;
 
-            settingsDraft.ownerName =
-                event.target.value;
-        };
+    // Farm profile
+
+    find('global-farm-name').oninput = e =>
+        settingsDraft.farmName =
+            e.target.value;
+
+    find('global-owner-name').oninput = e =>
+        settingsDraft.ownerName =
+            e.target.value;
+
+    // Voice testing
 
     function testVoice(type, id) {
 
@@ -1006,89 +1142,79 @@ function setupGlobalSettingsEvents() {
                 settingsDraft
             );
 
-        if (!success) {
+        find('global-settings-status').textContent =
 
-            find("global-settings-status")
-                .textContent =
-                "Compatible voice unavailable. " +
-                "Please install a matching voice.";
+            success
+                ? ''
+                : 'Compatible voice unavailable. Please install a matching voice.';
+    }
+
+    find('global-test-voice').onclick =
+        () => testVoice('test', 1);
+
+    dialog.querySelectorAll(
+        '[data-test-alert]'
+    ).forEach(button => {
+
+        button.onclick = () => {
+
+            const type =
+                button.dataset.testAlert;
+
+            testVoice(
+                type,
+                type === 'danger' ? 4 :
+                type === 'molting' ? 6 : 3
+            );
+        };
+    });
+
+    // Restore default settings
+
+    find('restore-global-settings').onclick = () => {
+
+        settingsDraft = {
+            ...SCYVIA_DEFAULT_SETTINGS
+        };
+
+        applyScyviaTheme(
+            settingsDraft.themePreset
+        );
+
+        renderGlobalSettings();
+    };
+
+    // Save settings
+
+    find('save-global-settings').onclick = async () => {
+
+        scyviaSettings =
+            normalizeScyviaSettings(settingsDraft);
+
+        if (
+            scyviaSettings.soundAlert &&
+            typeof enableAlertAudio === 'function'
+        ) {
+
+            scyviaSettings.soundAlert =
+                await enableAlertAudio();
+        }
+
+        const saved =
+            saveScyviaSettings();
+
+        applyGlobalSettings();
+
+        if (saved) {
+
+            dialog.close();
 
         } else {
 
-            find("global-settings-status")
-                .textContent = "";
+            find('global-settings-status').textContent =
+                'Settings applied, but permanent storage is unavailable.';
         }
-    }
-
-    find("global-test-voice")
-        .onclick = () => {
-
-            testVoice("test", 1);
-        };
-
-    dialog.querySelectorAll("[data-test-alert]")
-        .forEach(button => {
-
-            button.onclick = () => {
-
-                const type =
-                    button.dataset.testAlert;
-
-                const id =
-                    type === "danger" ? 4 :
-                    type === "molting" ? 6 : 3;
-
-                testVoice(type, id);
-            };
-        });
-
-    find("restore-global-settings")
-        .onclick = () => {
-
-            settingsDraft = {
-
-                ...SCYVIA_DEFAULT_SETTINGS
-
-            };
-            applyScyviaTheme(settingsDraft.themePreset);
-            renderGlobalSettings();
-        };
-
-    find("save-global-settings")
-        .onclick = async () => {
-
-            scyviaSettings = {
-
-                ...settingsDraft
-
-            };
-
-            if (
-                scyviaSettings.soundAlert &&
-                typeof enableAlertAudio === "function"
-            ) {
-
-                scyviaSettings.soundAlert =
-                    await enableAlertAudio();
-            }
-
-            const saved =
-                saveScyviaSettings();
-
-            applyGlobalSettings();
-
-            if (saved) {
-
-                dialog.close();
-
-            } else {
-
-                find("global-settings-status")
-                    .textContent =
-                    "Settings applied, but permanent " +
-                    "storage is unavailable.";
-            }
-        };
+    };
 }
 
 // ============================================
@@ -1096,7 +1222,13 @@ function setupGlobalSettingsEvents() {
 // ============================================
 
 function applyGlobalSettings() {
-    applyScyviaTheme(scyviaSettings.themePreset);
+
+    scyviaSettings =
+        normalizeScyviaSettings(scyviaSettings);
+
+    applyScyviaTheme(
+        scyviaSettings.themePreset
+    );
 
     document.documentElement.lang =
         SCYVIA_LANGUAGES[
@@ -1104,56 +1236,55 @@ function applyGlobalSettings() {
         ].locale;
 
     document.body.classList.toggle(
-
-        "scyvia-reduced-motion",
-
+        'scyvia-reduced-motion',
         !scyviaSettings.warningAnimation
-
     );
 
-    if (typeof alertVoiceEnabled !== "undefined") {
+    if (typeof alertVoiceEnabled !== 'undefined') {
 
         alertVoiceEnabled =
             scyviaSettings.voiceAlert;
     }
 
-    if (typeof alertAudioEnabled !== "undefined") {
+    if (typeof alertAudioEnabled !== 'undefined') {
 
         alertAudioEnabled =
             scyviaSettings.soundAlert;
     }
 
-    if (typeof displayPreference !== "undefined") {
+    if (typeof displayPreference !== 'undefined') {
 
         displayPreference =
             scyviaSettings.displayMode;
 
-        if (typeof applyDisplayMode === "function") {
+        if (
+            typeof applyDisplayMode === 'function'
+        ) {
 
             applyDisplayMode();
         }
     }
 
-    const displaySelect =
-        document.getElementById("display-mode");
+    const display =
+        document.getElementById('display-mode');
 
-    if (displaySelect) {
+    if (display) {
 
-        displaySelect.value =
+        display.value =
             scyviaSettings.displayMode;
     }
 
-    // Translate navigation labels.
-    // Preserve original icons.
+    // Translate all navigation tabs
 
     document.querySelectorAll(
-        ".nav-item[data-page]"
+        '.nav-item[data-page]'
     ).forEach(button => {
 
-        const key = button.dataset.page;
+        const key =
+            button.dataset.page;
 
         const label =
-            button.querySelector("span");
+            button.querySelector('span');
 
         if (label) {
 
@@ -1163,95 +1294,104 @@ function applyGlobalSettings() {
         } else {
 
             Array.from(button.childNodes)
-                .filter(node =>
-                    node.nodeType === 3 &&
-                    node.textContent.trim()
-                )
-                .forEach(node => {
 
-                    node.textContent =
-                        currentAppText(key);
-                });
+                .filter(n =>
+                    n.nodeType === 3 &&
+                    n.textContent.trim()
+                )
+
+                .forEach(n =>
+                    n.textContent =
+                        currentAppText(key)
+                );
         }
     });
 
-    // Connect translated voice to alerts.
+    // Connect Smart Alert Voice
 
-    if (typeof speakSmartAlert === "function") {
+    if (typeof speakSmartAlert === 'function') {
 
-        speakSmartAlert = function (crab) {
+        speakSmartAlert = function(crab) {
 
-            if (!alertVoiceEnabled) return;
+            if (
+                !alertVoiceEnabled ||
+                crab.status === 'normal'
+            ) return;
 
-            if (crab.status === "normal") return;
-
-            const success = speakGlobalScyvia(
-
-                crab.status,
-                crab.id
-
-            );
-
-            if (!success) {
+            if (
+                !speakGlobalScyvia(
+                    crab.status,
+                    crab.id
+                )
+            ) {
 
                 console.warn(
-                    "Selected voice unavailable."
+                    'Selected voice unavailable.'
                 );
             }
         };
     }
 
     if (
-        typeof renderSmartAlertStrip === "function"
+        typeof renderSmartAlertStrip === 'function'
     ) {
 
         renderSmartAlertStrip();
     }
 
-    const settingsButton =
+    const button =
         document.getElementById(
-            "global-settings-btn"
+            'global-settings-btn'
         );
 
-    if (settingsButton) {
+    if (button) {
 
-        settingsButton.title =
-            currentAppText("settings");
+        button.title =
+            currentAppText('settings');
 
-        settingsButton.setAttribute(
-
-            "aria-label",
-
-            currentAppText("settings")
-
+        button.setAttribute(
+            'aria-label',
+            currentAppText('settings')
         );
+    }
+
+    if (!scyviaSettings.voiceAlert) {
+
+        stopScyviaVoice();
+    }
+
+    if (
+        typeof scyviaLocalize === 'function'
+    ) {
+
+        scyviaLocalize();
     }
 }
 
 // ============================================
-// 12. GLOBAL SETTINGS BUTTON
+// 12. SETTINGS BUTTON
 // ============================================
 
 function setupGlobalSettingsButton() {
 
     const header =
-        document.querySelector(".app-header");
-
-    if (!header) return;
+        document.querySelector('.app-header');
 
     if (
+        !header ||
         document.getElementById(
-            "global-settings-btn"
+            'global-settings-btn'
         )
     ) return;
 
     const button =
-        document.createElement("button");
+        document.createElement('button');
 
-    button.id = "global-settings-btn";
+    button.id =
+        'global-settings-btn';
 
     button.className =
-        "global-settings-button";
+        'global-settings-button';
 
     button.innerHTML = `
 
@@ -1275,108 +1415,75 @@ function setupGlobalSettingsButton() {
                 M18 12h4
                 M4.9 4.9l2.8 2.8
                 M16.3 16.3l2.8 2.8
-                M19.1 4.9l-2.8 2.8
-                M7.7 16.3l-2.8 2.8
+                M4.9 19.1l2.8-2.8
+                M16.3 7.7l2.8-2.8
             "/>
 
             <circle cx="12" cy="12" r="7"/>
 
         </svg>
+
     `;
 
-    button.onclick = openGlobalSettings;
+    button.onclick =
+        openGlobalSettings;
 
     header.appendChild(button);
 }
 
 // ============================================
-// 13. INITIALIZE V8 GLOBAL SETTINGS
+// 13. INITIALIZE SCYVIA X4 SETTINGS
 // ============================================
 
 document.addEventListener(
-
-    "DOMContentLoaded",
-
+    'DOMContentLoaded',
     () => {
 
         setupGlobalSettingsButton();
 
         applyGlobalSettings();
 
-        if ("speechSynthesis" in window) {
+        if ('speechSynthesis' in window) {
 
-            window.speechSynthesis
-                .addEventListener(
-
-                    "voiceschanged",
-
-                    updateGlobalVoiceOptions
-
-                );
+            window.speechSynthesis.addEventListener(
+                'voiceschanged',
+                updateGlobalVoiceOptions
+            );
         }
 
+        const display =
+            document.getElementById(
+                'display-mode'
+            );
+
+        display?.addEventListener(
+            'change',
+            () => {
+
+                scyviaSettings.displayMode =
+                    display.value;
+
+                saveScyviaSettings();
+            }
+        );
+
+        document.addEventListener(
+            'pointerdown',
+            () => {
+
+                if (
+                    scyviaSettings.soundAlert &&
+                    typeof enableAlertAudio === 'function'
+                ) {
+
+                    enableAlertAudio();
+                }
+            },
+            { once: true }
+        );
+
         console.log(
-
-            "SCYVIA X4 V8.1 Global Settings Ready."
-
+            'SCYVIA X4 V9.9.4 Settings Ready.'
         );
     }
 );
-
-// V8.1: actual bundled Malay audio. Native voice remains available if installed.
-const SCYVIA_MALAY_AUDIO = 'scyvia-ms-audio';
-let scyviaCurrentAudio = null;
-function stopScyviaVoice(){
-    if(scyviaCurrentAudio){scyviaCurrentAudio.pause();scyviaCurrentAudio=null;}
-    if('speechSynthesis' in window)window.speechSynthesis.cancel();
-}
-function speakGlobalScyvia(type,id,prefs=scyviaSettings){
-    stopScyviaVoice();
-    const useMalayAudio=prefs.voiceLanguage==='ms' && (prefs.voiceName===SCYVIA_MALAY_AUDIO || !getBestScyviaVoice('ms',prefs.voiceName));
-    if(!useMalayAudio)return speakGlobalScyviaNative(type,id,prefs);
-    const key=type==='test'?'test':`${type}-${Number(id)}`;
-    if(!/^(test|(attention|danger|molting)-[1-8])$/.test(key))return false;
-    const audio=new Audio(`audio/ms/${key}.mp3`);
-    scyviaCurrentAudio=audio;
-    audio.volume=Math.max(0,Math.min(1,Number(prefs.voiceVolume)/100));
-    // Audio is generated at a moderate speed; 0.8 is its baseline.
-    audio.playbackRate=Number(prefs.voiceSpeed)/0.8;
-    audio.play().catch(error=>{
-        const status=document.getElementById('global-settings-status');
-        if(status)status.textContent='Audio unavailable. Check the audio folder and allow playback.';
-        console.warn('Malay audio playback failed',error);
-    });
-    return true;
-}
-function updateGlobalVoiceOptions(){
-    const previousChoice=settingsDraft.voiceName;
-    updateGlobalVoiceOptionsNative();
-    if(settingsDraft.voiceLanguage!=='ms')return;
-    const select=document.getElementById('global-voice-name');
-    const status=document.getElementById('voice-availability');
-    if(!select||!status)return;
-    const native=getAvailableScyviaVoices('ms');
-    const requested=previousChoice;
-    if(!native.length)select.innerHTML='';
-    const option=document.createElement('option');
-    option.value=SCYVIA_MALAY_AUDIO;
-    option.textContent='Malay built-in audio (synthetic)';
-    select.prepend(option);select.disabled=false;
-    if(!native.length || !requested || requested===SCYVIA_MALAY_AUDIO){
-        settingsDraft.voiceName=SCYVIA_MALAY_AUDIO;
-    }
-    select.value=settingsDraft.voiceName;
-    status.textContent='Built-in Malay audio available offline.';
-}
-const scyviaApplyOriginal=applyGlobalSettings;
-applyGlobalSettings=function(){
-    scyviaApplyOriginal();
-    if(!scyviaSettings.voiceAlert)stopScyviaVoice();
-    if(typeof scyviaLocalize==='function')scyviaLocalize();
-};
-document.addEventListener('DOMContentLoaded',()=>{
-    const display=document.getElementById('display-mode');
-    display?.addEventListener('change',()=>{scyviaSettings.displayMode=display.value;saveScyviaSettings();});
-    // Re-enable sound after a user gesture, when required by browser autoplay policy.
-    document.addEventListener('pointerdown',()=>{if(scyviaSettings.soundAlert)enableAlertAudio();},{once:true});
-});

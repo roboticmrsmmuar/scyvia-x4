@@ -1,1 +1,203 @@
-const CACHE='scyvia-x4-v986';const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./app.js", "./global-i18n.js", "./languages.js", "./ocean-vibrant.css", "./pwa.css", "./pwa.js", "./settings.css", "./settings.js", "./style.css", "./themes.css", "./voice-plus.js", "./audio/ms/attention-1.mp3", "./audio/ms/attention-2.mp3", "./audio/ms/attention-3.mp3", "./audio/ms/attention-4.mp3", "./audio/ms/attention-5.mp3", "./audio/ms/attention-6.mp3", "./audio/ms/attention-7.mp3", "./audio/ms/attention-8.mp3", "./audio/ms/danger-1.mp3", "./audio/ms/danger-2.mp3", "./audio/ms/danger-3.mp3", "./audio/ms/danger-4.mp3", "./audio/ms/danger-5.mp3", "./audio/ms/danger-6.mp3", "./audio/ms/danger-7.mp3", "./audio/ms/danger-8.mp3", "./audio/ms/molting-1.mp3", "./audio/ms/molting-2.mp3", "./audio/ms/molting-3.mp3", "./audio/ms/molting-4.mp3", "./audio/ms/molting-5.mp3", "./audio/ms/molting-6.mp3", "./audio/ms/molting-7.mp3", "./audio/ms/molting-8.mp3", "./audio/ms/test.mp3", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png"];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('scyvia-x4-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;try{return await fetch(e.request)}catch(err){if(e.request.mode==='navigate')return c.match('./index.html');throw err}}))});
+// ============================================
+// SCYVIA X4 V9.9.4
+// SMART PWA CACHE ENGINE
+// Network First + Offline Fallback
+// ============================================
+
+const CACHE = 'scyvia-x4-v994';
+
+// ============================================
+// 1. REQUIRED APPLICATION FILES
+// ============================================
+
+const ASSETS = [
+
+    './index.html',
+    './manifest.webmanifest',
+
+    './app.js',
+    './global-i18n.js',
+    './languages.js',
+    './settings.js',
+    './pwa.js',
+    './time-machine.js',
+
+    './style.css',
+    './settings.css',
+    './themes.css',
+    './ocean-vibrant.css',
+    './pwa.css',
+    './time-machine.css',
+
+    './icons/icon-180.png',
+    './icons/icon-192.png',
+    './icons/icon-512.png'
+
+];
+
+// ============================================
+// 2. INSTALL LATEST APPLICATION CACHE
+// ============================================
+
+self.addEventListener('install', event => {
+
+    event.waitUntil((async () => {
+
+        const cache = await caches.open(CACHE);
+
+        await cache.addAll(
+
+            ASSETS.map(url => new Request(
+
+                new URL(
+                    url,
+                    self.registration.scope
+                ),
+
+                { cache: 'reload' }
+
+            ))
+
+        );
+
+        await self.skipWaiting();
+
+    })());
+
+});
+
+// ============================================
+// 3. REMOVE OLD SCYVIA CACHE
+// ============================================
+
+self.addEventListener('activate', event => {
+
+    event.waitUntil((async () => {
+
+        const keys = await caches.keys();
+
+        await Promise.all(
+
+            keys.filter(key =>
+
+                key.startsWith('scyvia-x4-') &&
+                key !== CACHE
+
+            ).map(key => caches.delete(key))
+
+        );
+
+        await self.clients.claim();
+
+    })());
+
+});
+
+// ============================================
+// 4. NETWORK FIRST + OFFLINE FALLBACK
+// ============================================
+
+self.addEventListener('fetch', event => {
+
+    const request = event.request;
+
+    if (
+        request.method !== 'GET' ||
+        !request.url.startsWith(
+            self.registration.scope
+        )
+    ) return;
+
+    event.respondWith((async () => {
+
+        const cache = await caches.open(CACHE);
+
+        // PRIORITY 1: Latest network version
+
+        try {
+
+            const response = await fetch(
+                request,
+                { cache: 'no-cache' }
+            );
+
+            if (
+                response.ok &&
+                response.type === 'basic'
+            ) {
+
+                try {
+
+                    await cache.put(
+                        request,
+                        response.clone()
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        'Cache update failed:',
+                        error
+                    );
+
+                }
+
+            }
+
+            if (response.status < 500) {
+                return response;
+            }
+
+        } catch (error) {
+
+            console.warn(
+                'Network unavailable:',
+                error
+            );
+
+        }
+
+        // PRIORITY 2: Offline cached version
+
+        const cached = await cache.match(request);
+
+        if (cached) {
+
+            return cached;
+
+        }
+
+        // PRIORITY 3: Offline dashboard
+
+        if (request.mode === 'navigate') {
+
+            const page = await cache.match(
+                './index.html'
+            );
+
+            if (page) return page;
+
+        }
+
+        return new Response(
+
+            'Offline: resource unavailable.',
+
+            {
+
+                status: 503,
+
+                headers: {
+
+                    'Content-Type':
+                        'text/plain; charset=UTF-8'
+
+                }
+
+            }
+
+        );
+
+    })());
+
+});

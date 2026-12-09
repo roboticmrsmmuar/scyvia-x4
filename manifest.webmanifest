@@ -1,12 +1,21 @@
 {
   "id": "./",
-  "name": "SCYVIA X4 \u2013 Smart Aquaculture",
+  "name": "SCYVIA X4 – Smart Aquaculture",
   "short_name": "SCYVIA X4",
+  "description": "Smarter Monitoring. Healthier Crabs.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#141422",
   "theme_color": "#141422",
+  "prefer_related_applications": false,
+  "categories": [
+    "productivity",
+    "utilities",
+    "education"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
